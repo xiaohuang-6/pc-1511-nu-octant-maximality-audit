@@ -1,0 +1,978 @@
+{
+  "all_no_dchi2_at_0p543971": 1.43816,
+  "attribution": "Bari Group release 2026.a (CC BY 4.0), https://global-nu.org/results.html, citing Capozzi et al. arXiv:2612.34662",
+  "interpolation_precision_note": "Per Bari 2026.a README, multilinear table accuracy is ~0.01 in Delta chi2; results distinguish raw Delta chi2 from uncalibrated sqrt(Delta chi2).",
+  "profiles_1d": {
+    "ALL": {
+      "IO": {
+        "barrier_between_wells": {
+          "dchi2": 1.5165129724781712,
+          "s23sq": 0.496556
+        },
+        "best_dchi2_spline": -0.00017114932915428399,
+        "best_s23sq": 0.5447,
+        "dchi2_at_0p5_linear": 1.50572836650652,
+        "dchi2_at_0p5_spline": 1.506445321458371,
+        "dchi2_maximal_minus_best": 1.5066164707875254,
+        "dchi2_uo_minus_lo": -1.4724181744981566,
+        "grid_min_dchi2": 0.0013,
+        "grid_min_s23sq": 0.543971,
+        "intervals_1s": [
+          [
+            0.5188150251321207,
+            0.5592133174719072
+          ]
+        ],
+        "intervals_2s": [
+          [
+            0.45452717408608856,
+            0.5716400168547987
+          ]
+        ],
+        "intervals_3s": [
+          [
+            0.440723268502634,
+            0.5818556722760091
+          ]
+        ],
+        "lo_min_dchi2": 1.4722470251690023,
+        "lo_min_s23sq": 0.48380599999999996,
+        "local_minima": [
+          {
+            "dchi2": 1.4722470251690023,
+            "s23sq": 0.48380599999999996
+          },
+          {
+            "dchi2": -0.00017114932915428399,
+            "s23sq": 0.5447
+          }
+        ],
+        "n_local_minima_spline": 2,
+        "preferred_octant": "upper",
+        "uo_grid_monotone_increasing": false,
+        "uo_min_dchi2": -0.00017114932915428399,
+        "uo_min_s23sq": 0.5447
+      },
+      "NO": {
+        "barrier_between_wells": null,
+        "best_dchi2_spline": -0.0003031580464527385,
+        "best_s23sq": 0.490691,
+        "dchi2_at_0p5_linear": 0.07600408716540893,
+        "dchi2_at_0p5_spline": 0.07581763992832702,
+        "dchi2_maximal_minus_best": 0.07612079797477976,
+        "dchi2_uo_minus_lo": 0.07643075234561031,
+        "grid_min_dchi2": 0.00049,
+        "grid_min_s23sq": 0.491514,
+        "intervals_1s": [
+          [
+            0.47024935646907645,
+            0.5383141220416436
+          ]
+        ],
+        "intervals_2s": [
+          [
+            0.455697318156646,
+            0.5594344412455835
+          ]
+        ],
+        "intervals_3s": [
+          [
+            0.44382504444032095,
+            0.5735245910791683
+          ]
+        ],
+        "lo_min_dchi2": -0.0003031580464527385,
+        "lo_min_s23sq": 0.490691,
+        "local_minima": [
+          {
+            "dchi2": -0.0003031580464527385,
+            "s23sq": 0.490691
+          }
+        ],
+        "n_local_minima_spline": 1,
+        "preferred_octant": "lower",
+        "uo_grid_monotone_increasing": true,
+        "uo_min_dchi2": 0.07612759429915757,
+        "uo_min_s23sq": 0.500024
+      },
+      "joint_MO_marginalized": {
+        "barrier_between_wells": null,
+        "best_dchi2_spline": -0.0003031580464527385,
+        "best_s23sq": 0.490691,
+        "dchi2_at_0p5_linear": 0.07600408716540893,
+        "dchi2_at_0p5_spline": 0.07581763992832702,
+        "dchi2_maximal_minus_best": 0.07612079797477976,
+        "dchi2_uo_minus_lo": 0.07643075234561031,
+        "grid_min_dchi2": 0.00049,
+        "grid_min_s23sq": 0.491514,
+        "intervals_1s": [
+          [
+            0.47024935646907645,
+            0.5383141220416436
+          ]
+        ],
+        "intervals_2s": [
+          [
+            0.455697318156646,
+            0.5594344412455835
+          ]
+        ],
+        "intervals_3s": [
+          [
+            0.44382504444032095,
+            0.5735245910791683
+          ]
+        ],
+        "lo_min_dchi2": -0.0003031580464527385,
+        "lo_min_s23sq": 0.490691,
+        "local_minima": [
+          {
+            "dchi2": -0.0003031580464527385,
+            "s23sq": 0.490691
+          }
+        ],
+        "n_local_minima_spline": 1,
+        "preferred_octant": "lower",
+        "uo_grid_monotone_increasing": true,
+        "uo_min_dchi2": 0.07612759429915757,
+        "uo_min_s23sq": 0.500024
+      },
+      "note": "Raw Delta chi2 reported (interpolation accuracy ~0.01 per Bari README); NO uncalibrated Gaussian sigma claims.",
+      "offset_io_minus_no": 15.339022,
+      "source_file": "bari2026_1D_ALL.txt.gz",
+      "source_sha256": "27fb12e8862e6e18b3ece97509caa2f986edbf8fb43ea8522fd152e71f6b717b"
+    },
+    "SolRea_JUNO_AC": {
+      "IO": {
+        "barrier_between_wells": {
+          "dchi2": 3.802892333194479,
+          "s23sq": 0.5016455
+        },
+        "best_dchi2_spline": -5.3769601520810246e-05,
+        "best_s23sq": 0.5614325,
+        "dchi2_at_0p5_linear": 3.795188978723404,
+        "dchi2_at_0p5_spline": 3.7978743787788525,
+        "dchi2_maximal_minus_best": 3.797928148380373,
+        "dchi2_uo_minus_lo": -2.9146049897107877,
+        "grid_min_dchi2": -3e-05,
+        "grid_min_s23sq": 0.561337,
+        "intervals_1s": [
+          [
+            0.5437270415121668,
+            0.5754997206200062
+          ]
+        ],
+        "intervals_2s": [
+          [
+            0.4498821420551865,
+            0.5873549231068653
+          ]
+        ],
+        "intervals_3s": [
+          [
+            0.43180822966685567,
+            0.5980441292848958
+          ]
+        ],
+        "lo_min_dchi2": 2.914551220109267,
+        "lo_min_s23sq": 0.46689650000000005,
+        "local_minima": [
+          {
+            "dchi2": 2.914551220109267,
+            "s23sq": 0.46689650000000005
+          },
+          {
+            "dchi2": -5.3769601520810246e-05,
+            "s23sq": 0.5614325
+          }
+        ],
+        "n_local_minima_spline": 2,
+        "preferred_octant": "upper",
+        "uo_grid_monotone_increasing": false,
+        "uo_min_dchi2": -5.3769601520810246e-05,
+        "uo_min_s23sq": 0.5614325
+      },
+      "NO": {
+        "barrier_between_wells": null,
+        "best_dchi2_spline": -4.611757203532169e-05,
+        "best_s23sq": 0.4849145,
+        "dchi2_at_0p5_linear": 0.21217907446808476,
+        "dchi2_at_0p5_spline": 0.2122839929064939,
+        "dchi2_maximal_minus_best": 0.21233011047852923,
+        "dchi2_uo_minus_lo": 0.21247805287583874,
+        "grid_min_dchi2": 0.00011,
+        "grid_min_s23sq": 0.485217,
+        "intervals_1s": [
+          [
+            0.46433470833985097,
+            0.5436715028484644
+          ]
+        ],
+        "intervals_2s": [
+          [
+            0.44932351914688146,
+            0.5677622414338629
+          ]
+        ],
+        "intervals_3s": [
+          [
+            0.43658651542034077,
+            0.58271064068631
+          ]
+        ],
+        "lo_min_dchi2": -4.611757203532169e-05,
+        "lo_min_s23sq": 0.4849145,
+        "local_minima": [
+          {
+            "dchi2": -4.611757203532169e-05,
+            "s23sq": 0.4849145
+          }
+        ],
+        "n_local_minima_spline": 1,
+        "preferred_octant": "lower",
+        "uo_grid_monotone_increasing": true,
+        "uo_min_dchi2": 0.21243193530380342,
+        "uo_min_s23sq": 0.5000075
+      },
+      "joint_MO_marginalized": {
+        "barrier_between_wells": null,
+        "best_dchi2_spline": -4.611757204151845e-05,
+        "best_s23sq": 0.4849145,
+        "dchi2_at_0p5_linear": 0.21217907446808476,
+        "dchi2_at_0p5_spline": 0.2122839929064936,
+        "dchi2_maximal_minus_best": 0.21233011047853512,
+        "dchi2_uo_minus_lo": 0.2124780528758446,
+        "grid_min_dchi2": 0.00011,
+        "grid_min_s23sq": 0.485217,
+        "intervals_1s": [
+          [
+            0.46433470834203094,
+            0.5436714982856333
+          ]
+        ],
+        "intervals_2s": [
+          [
+            0.44932351841461066,
+            0.5678769144814375
+          ]
+        ],
+        "intervals_3s": [
+          [
+            0.4365866817864364,
+            0.5899823647980439
+          ]
+        ],
+        "lo_min_dchi2": -4.611757204151845e-05,
+        "lo_min_s23sq": 0.4849145,
+        "local_minima": [
+          {
+            "dchi2": -4.611757204151845e-05,
+            "s23sq": 0.4849145
+          }
+        ],
+        "n_local_minima_spline": 1,
+        "preferred_octant": "lower",
+        "uo_grid_monotone_increasing": true,
+        "uo_min_dchi2": 0.21243193530380308,
+        "uo_min_s23sq": 0.5000075
+      },
+      "note": "Raw Delta chi2 reported (interpolation accuracy ~0.01 per Bari README); NO uncalibrated Gaussian sigma claims.",
+      "offset_io_minus_no": 3.991621,
+      "source_file": "bari2026_1D_SolRea_JUNO_AC.txt.gz",
+      "source_sha256": "5ca5d990a4bbf3299f961a0ceb5c57e49fd636fda2bb6808b0d90051d42eaef6"
+    },
+    "SolRea_JUNO_ACdis": {
+      "IO": {
+        "barrier_between_wells": {
+          "dchi2": 2.852331514215674,
+          "s23sq": 0.50894
+        },
+        "best_dchi2_spline": -0.00037744692711797867,
+        "best_s23sq": 0.56108,
+        "dchi2_at_0p5_linear": 2.6801474667599714,
+        "dchi2_at_0p5_spline": 2.6821846091287473,
+        "dchi2_maximal_minus_best": 2.682562056055865,
+        "dchi2_uo_minus_lo": -0.24724872510186904,
+        "grid_min_dchi2": 0.00135,
+        "grid_min_s23sq": 0.560429,
+        "intervals_1s": [
+          [
+            0.44631198612515055,
+            0.47524901113845797
+          ],
+          [
+            0.5419533049609236,
+            0.5752285610918142
+          ]
+        ],
+        "intervals_2s": [
+          [
+            0.4330328913206759,
+            0.5872990232085001
+          ]
+        ],
+        "intervals_3s": [
+          [
+            0.4218339223807358,
+            0.598120425480468
+          ]
+        ],
+        "lo_min_dchi2": 0.24687127817475107,
+        "lo_min_s23sq": 0.4589,
+        "local_minima": [
+          {
+            "dchi2": 0.24687127817475107,
+            "s23sq": 0.4589
+          },
+          {
+            "dchi2": -0.00037744692711797867,
+            "s23sq": 0.56108
+          }
+        ],
+        "n_local_minima_spline": 2,
+        "preferred_octant": "upper",
+        "uo_grid_monotone_increasing": false,
+        "uo_min_dchi2": -0.00037744692711797867,
+        "uo_min_s23sq": 0.56108
+      },
+      "NO": {
+        "barrier_between_wells": {
+          "dchi2": 0.2281260996480742,
+          "s23sq": 0.51332
+        },
+        "best_dchi2_spline": -0.00042325116295203243,
+        "best_s23sq": 0.48494000000000004,
+        "dchi2_at_0p5_linear": 0.14995651504548624,
+        "dchi2_at_0p5_spline": 0.15020421746839427,
+        "dchi2_maximal_minus_best": 0.1506274686313463,
+        "dchi2_uo_minus_lo": 0.028977751784900675,
+        "grid_min_dchi2": 0.00145,
+        "grid_min_s23sq": 0.486143,
+        "intervals_1s": [
+          [
+            0.4621631037236567,
+            0.5627904369725788
+          ]
+        ],
+        "intervals_2s": [
+          [
+            0.44655353482929144,
+            0.5789575313995485
+          ]
+        ],
+        "intervals_3s": [
+          [
+            0.43376421190697484,
+            0.5918842112498411
+          ]
+        ],
+        "lo_min_dchi2": -0.00042325116295203243,
+        "lo_min_s23sq": 0.48494000000000004,
+        "local_minima": [
+          {
+            "dchi2": -0.00042325116295203243,
+            "s23sq": 0.48494000000000004
+          },
+          {
+            "dchi2": 0.028554500621948642,
+            "s23sq": 0.53954
+          }
+        ],
+        "n_local_minima_spline": 2,
+        "preferred_octant": "lower",
+        "uo_grid_monotone_increasing": false,
+        "uo_min_dchi2": 0.028554500621948642,
+        "uo_min_s23sq": 0.53954
+      },
+      "joint_MO_marginalized": {
+        "barrier_between_wells": {
+          "dchi2": 0.22812609964807418,
+          "s23sq": 0.51332
+        },
+        "best_dchi2_spline": -0.00042325117249581557,
+        "best_s23sq": 0.48494000000000004,
+        "dchi2_at_0p5_linear": 0.14995651504548624,
+        "dchi2_at_0p5_spline": 0.15020421746839885,
+        "dchi2_maximal_minus_best": 0.15062746864089466,
+        "dchi2_uo_minus_lo": 0.028977751794444447,
+        "grid_min_dchi2": 0.00145,
+        "grid_min_s23sq": 0.486143,
+        "intervals_1s": [
+          [
+            0.46216310070909516,
+            0.562790436972493
+          ]
+        ],
+        "intervals_2s": [
+          [
+            0.44655423884976836,
+            0.5789575314030936
+          ]
+        ],
+        "intervals_3s": [
+          [
+            0.43017885349576457,
+            0.5918842112248212
+          ]
+        ],
+        "lo_min_dchi2": -0.00042325117249581557,
+        "lo_min_s23sq": 0.48494000000000004,
+        "local_minima": [
+          {
+            "dchi2": -0.00042325117249581557,
+            "s23sq": 0.48494000000000004
+          },
+          {
+            "dchi2": 0.02855450062194863,
+            "s23sq": 0.53954
+          }
+        ],
+        "n_local_minima_spline": 2,
+        "preferred_octant": "lower",
+        "uo_grid_monotone_increasing": false,
+        "uo_min_dchi2": 0.02855450062194863,
+        "uo_min_s23sq": 0.53954
+      },
+      "note": "Raw Delta chi2 reported (interpolation accuracy ~0.01 per Bari README); NO uncalibrated Gaussian sigma claims.",
+      "offset_io_minus_no": 3.966464,
+      "source_file": "bari2026_1D_SolRea_JUNO_ACdis.txt.gz",
+      "source_sha256": "8ec46db8b70fa054f7a8a887d8f1a84057dc95062f4891f1d7c5a1e5554aa64c"
+    }
+  },
+  "ridges_2d": {
+    "ALL": {
+      "s23_delta": {
+        "IO": {
+          "delta_y_048_to_055": 0.004748526488095095,
+          "global_grid_min": {
+            "dchi2": 0.012,
+            "s23sq": 0.543971,
+            "y": 1.50562
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 4.989,
+              "s23sq_node": 0.450714,
+              "y_hat": 1.4976887411764706
+            },
+            {
+              "dchi2_min": 1.496,
+              "s23sq_node": 0.479857,
+              "y_hat": 1.5107698104166667
+            },
+            {
+              "dchi2_min": 1.515,
+              "s23sq_node": 0.500257,
+              "y_hat": 1.51685595
+            },
+            {
+              "dchi2_min": 0.923,
+              "s23sq_node": 0.520657,
+              "y_hat": 1.5197724785714286
+            },
+            {
+              "dchi2_min": 0.097,
+              "s23sq_node": 0.5498,
+              "y_hat": 1.5155183369047618
+            },
+            {
+              "dchi2_min": 3.545,
+              "s23sq_node": 0.5702,
+              "y_hat": 1.50562
+            }
+          ],
+          "secant_slope_048_to_055": 0.06789137566439954
+        },
+        "NO": {
+          "delta_y_048_to_055": -0.097021782811759,
+          "global_grid_min": {
+            "dchi2": 0.003,
+            "s23sq": 0.491514,
+            "y": 1.19101
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 5.714,
+              "s23sq_node": 0.450714,
+              "y_hat": 1.2628266760869566
+            },
+            {
+              "dchi2_min": 0.21,
+              "s23sq_node": 0.479857,
+              "y_hat": 1.2042152692982455
+            },
+            {
+              "dchi2_min": 0.08,
+              "s23sq_node": 0.500257,
+              "y_hat": 1.1713489874999998
+            },
+            {
+              "dchi2_min": 0.411,
+              "s23sq_node": 0.520657,
+              "y_hat": 1.1418565187499998
+            },
+            {
+              "dchi2_min": 2.115,
+              "s23sq_node": 0.5498,
+              "y_hat": 1.1071934864864865
+            },
+            {
+              "dchi2_min": 7.555,
+              "s23sq_node": 0.5702,
+              "y_hat": 1.0879869161971831
+            }
+          ],
+          "secant_slope_048_to_055": -1.3871550092469442
+        },
+        "dataset": "ALL",
+        "nx": 71,
+        "ny": 90,
+        "plane": "s23_delta"
+      },
+      "s23_dm2atm": {
+        "IO": {
+          "delta_y_048_to_055": 0.002419333333333107,
+          "global_grid_min": {
+            "dchi2": 0.003,
+            "s23sq": 0.543971,
+            "y": 2.48027
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 4.987,
+              "s23sq_node": 0.450714,
+              "y_hat": 2.4872209375
+            },
+            {
+              "dchi2_min": 1.495,
+              "s23sq_node": 0.479857,
+              "y_hat": 2.479826666666667
+            },
+            {
+              "dchi2_min": 1.508,
+              "s23sq_node": 0.500257,
+              "y_hat": 2.4767075
+            },
+            {
+              "dchi2_min": 0.919,
+              "s23sq_node": 0.520657,
+              "y_hat": 2.476933333333333
+            },
+            {
+              "dchi2_min": 0.091,
+              "s23sq_node": 0.5498,
+              "y_hat": 2.482246
+            },
+            {
+              "dchi2_min": 3.545,
+              "s23sq_node": 0.5702,
+              "y_hat": 2.487861
+            }
+          ],
+          "secant_slope_048_to_055": 0.03459007096254246
+        },
+        "NO": {
+          "delta_y_048_to_055": 0.001440720122574124,
+          "global_grid_min": {
+            "dchi2": 0.001,
+            "s23sq": 0.491514,
+            "y": 2.47229
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 5.713,
+              "s23sq_node": 0.450714,
+              "y_hat": 2.47744375
+            },
+            {
+              "dchi2_min": 0.209,
+              "s23sq_node": 0.479857,
+              "y_hat": 2.4730759090909094
+            },
+            {
+              "dchi2_min": 0.084,
+              "s23sq_node": 0.500257,
+              "y_hat": 2.471408314606742
+            },
+            {
+              "dchi2_min": 0.414,
+              "s23sq_node": 0.520657,
+              "y_hat": 2.471473863636364
+            },
+            {
+              "dchi2_min": 2.113,
+              "s23sq_node": 0.5498,
+              "y_hat": 2.4745166292134835
+            },
+            {
+              "dchi2_min": 7.551,
+              "s23sq_node": 0.5702,
+              "y_hat": 2.478266582278481
+            }
+          ],
+          "secant_slope_048_to_055": 0.020598489092176837
+        },
+        "dataset": "ALL",
+        "nx": 71,
+        "ny": 154,
+        "plane": "s23_dm2atm"
+      },
+      "s23_s13": {
+        "IO": {
+          "delta_y_048_to_055": -0.0001616925675675708,
+          "global_grid_min": {
+            "dchi2": 0.002,
+            "s23sq": 0.543971,
+            "y": 0.0223022
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 4.988,
+              "s23sq_node": 0.450714,
+              "y_hat": 0.02247040205479452
+            },
+            {
+              "dchi2_min": 1.496,
+              "s23sq_node": 0.479857,
+              "y_hat": 0.022432825000000003
+            },
+            {
+              "dchi2_min": 1.506,
+              "s23sq_node": 0.500257,
+              "y_hat": 0.022391245774647888
+            },
+            {
+              "dchi2_min": 0.923,
+              "s23sq_node": 0.520657,
+              "y_hat": 0.02234283888888889
+            },
+            {
+              "dchi2_min": 0.092,
+              "s23sq_node": 0.5498,
+              "y_hat": 0.022271132432432433
+            },
+            {
+              "dchi2_min": 3.549,
+              "s23sq_node": 0.5702,
+              "y_hat": 0.02223287191780822
+            }
+          ],
+          "secant_slope_048_to_055": -0.0023117762687841653
+        },
+        "NO": {
+          "delta_y_048_to_055": -0.00013584999999999986,
+          "global_grid_min": {
+            "dchi2": 0.002,
+            "s23sq": 0.491514,
+            "y": 0.0221978
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 5.713,
+              "s23sq_node": 0.450714,
+              "y_hat": 0.022205056944444444
+            },
+            {
+              "dchi2_min": 0.206,
+              "s23sq_node": 0.479857,
+              "y_hat": 0.02219182857142857
+            },
+            {
+              "dchi2_min": 0.084,
+              "s23sq_node": 0.500257,
+              "y_hat": 0.022160268309859156
+            },
+            {
+              "dchi2_min": 0.413,
+              "s23sq_node": 0.520657,
+              "y_hat": 0.022121664285714285
+            },
+            {
+              "dchi2_min": 2.117,
+              "s23sq_node": 0.5498,
+              "y_hat": 0.02205597857142857
+            },
+            {
+              "dchi2_min": 7.552,
+              "s23sq_node": 0.5702,
+              "y_hat": 0.022020730555555555
+            }
+          ],
+          "secant_slope_048_to_055": -0.0019422958694937293
+        },
+        "dataset": "ALL",
+        "nx": 71,
+        "ny": 68,
+        "plane": "s23_s13"
+      }
+    },
+    "SolRea_JUNO_AC": {
+      "s23_delta": {
+        "IO": {
+          "delta_y_048_to_055": 0.02873737800559173,
+          "global_grid_min": {
+            "dchi2": 0.0,
+            "s23sq": 0.561337,
+            "y": 1.56627
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 3.794,
+              "s23sq_node": 0.451386,
+              "y_hat": 1.5186054755555556
+            },
+            {
+              "dchi2_min": 3.204,
+              "s23sq_node": 0.479578,
+              "y_hat": 1.534276351724138
+            },
+            {
+              "dchi2_min": 3.793,
+              "s23sq_node": 0.499313,
+              "y_hat": 1.5446986345679012
+            },
+            {
+              "dchi2_min": 3.242,
+              "s23sq_node": 0.519048,
+              "y_hat": 1.5542182
+            },
+            {
+              "dchi2_min": 0.465,
+              "s23sq_node": 0.55006,
+              "y_hat": 1.5630137297297297
+            },
+            {
+              "dchi2_min": 0.322,
+              "s23sq_node": 0.569795,
+              "y_hat": 1.5652372971428572
+            }
+          ],
+          "secant_slope_048_to_055": 0.4077264834367886
+        },
+        "NO": {
+          "delta_y_048_to_055": -0.0975436798048781,
+          "global_grid_min": {
+            "dchi2": 0.007,
+            "s23sq": 0.485217,
+            "y": 1.15663
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 3.426,
+              "s23sq_node": 0.451386,
+              "y_hat": 1.2229915206349207
+            },
+            {
+              "dchi2_min": 0.049,
+              "s23sq_node": 0.479578,
+              "y_hat": 1.175418792
+            },
+            {
+              "dchi2_min": 0.207,
+              "s23sq_node": 0.499313,
+              "y_hat": 1.1455085846153847
+            },
+            {
+              "dchi2_min": 0.533,
+              "s23sq_node": 0.519048,
+              "y_hat": 1.1179564837209301
+            },
+            {
+              "dchi2_min": 1.397,
+              "s23sq_node": 0.55006,
+              "y_hat": 1.077875112195122
+            },
+            {
+              "dchi2_min": 4.505,
+              "s23sq_node": 0.569795,
+              "y_hat": 1.050972153846154
+            }
+          ],
+          "secant_slope_048_to_055": -1.3839516444606867
+        },
+        "dataset": "SolRea_JUNO_AC",
+        "nx": 84,
+        "ny": 84,
+        "plane": "s23_delta"
+      },
+      "s23_dm2atm": {
+        "IO": {
+          "delta_y_048_to_055": 0.004005898601398439,
+          "global_grid_min": {
+            "dchi2": 0.005,
+            "s23sq": 0.561337,
+            "y": 2.50318
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 3.8,
+              "s23sq_node": 0.451386,
+              "y_hat": 2.504742894736842
+            },
+            {
+              "dchi2_min": 3.206,
+              "s23sq_node": 0.479578,
+              "y_hat": 2.493263909090909
+            },
+            {
+              "dchi2_min": 3.793,
+              "s23sq_node": 0.499313,
+              "y_hat": 2.4893806896551722
+            },
+            {
+              "dchi2_min": 3.233,
+              "s23sq_node": 0.519048,
+              "y_hat": 2.4893995762711865
+            },
+            {
+              "dchi2_min": 0.464,
+              "s23sq_node": 0.55006,
+              "y_hat": 2.4972698076923074
+            },
+            {
+              "dchi2_min": 0.322,
+              "s23sq_node": 0.569795,
+              "y_hat": 2.505949821428571
+            }
+          ],
+          "secant_slope_048_to_055": 0.056835768017343996
+        },
+        "NO": {
+          "delta_y_048_to_055": 0.0013049264454330078,
+          "global_grid_min": {
+            "dchi2": 0.002,
+            "s23sq": 0.485217,
+            "y": 2.47782
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 3.43,
+              "s23sq_node": 0.451386,
+              "y_hat": 2.485003196721312
+            },
+            {
+              "dchi2_min": 0.047,
+              "s23sq_node": 0.479578,
+              "y_hat": 2.478157911392405
+            },
+            {
+              "dchi2_min": 0.201,
+              "s23sq_node": 0.499313,
+              "y_hat": 2.475737625
+            },
+            {
+              "dchi2_min": 0.527,
+              "s23sq_node": 0.519048,
+              "y_hat": 2.475456625
+            },
+            {
+              "dchi2_min": 1.4,
+              "s23sq_node": 0.55006,
+              "y_hat": 2.479462837837838
+            },
+            {
+              "dchi2_min": 4.505,
+              "s23sq_node": 0.569795,
+              "y_hat": 2.484607058823529
+            }
+          ],
+          "secant_slope_048_to_055": 0.01851432203162521
+        },
+        "dataset": "SolRea_JUNO_AC",
+        "nx": 84,
+        "ny": 149,
+        "plane": "s23_dm2atm"
+      },
+      "s23_s13": {
+        "IO": {
+          "delta_y_048_to_055": -0.00016508756016290344,
+          "global_grid_min": {
+            "dchi2": 0.004,
+            "s23sq": 0.561337,
+            "y": 0.0221978
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 3.802,
+              "s23sq_node": 0.451386,
+              "y_hat": 0.022454595833333334
+            },
+            {
+              "dchi2_min": 3.2,
+              "s23sq_node": 0.479578,
+              "y_hat": 0.02242505810810811
+            },
+            {
+              "dchi2_min": 3.794,
+              "s23sq_node": 0.499313,
+              "y_hat": 0.022387831944444447
+            },
+            {
+              "dchi2_min": 3.238,
+              "s23sq_node": 0.519048,
+              "y_hat": 0.02234283888888889
+            },
+            {
+              "dchi2_min": 0.47,
+              "s23sq_node": 0.55006,
+              "y_hat": 0.022259970547945207
+            },
+            {
+              "dchi2_min": 0.323,
+              "s23sq_node": 0.569795,
+              "y_hat": 0.022212830821917808
+            }
+          ],
+          "secant_slope_048_to_055": -0.002342265545286789
+        },
+        "NO": {
+          "delta_y_048_to_055": -0.00013435714285714093,
+          "global_grid_min": {
+            "dchi2": 0.0,
+            "s23sq": 0.485217,
+            "y": 0.0221978
+          },
+          "ridge_nodes": [
+            {
+              "dchi2_min": 3.424,
+              "s23sq_node": 0.451386,
+              "y_hat": 0.02220941111111111
+            },
+            {
+              "dchi2_min": 0.047,
+              "s23sq_node": 0.479578,
+              "y_hat": 0.022199292857142856
+            },
+            {
+              "dchi2_min": 0.201,
+              "s23sq_node": 0.499313,
+              "y_hat": 0.02217242142857143
+            },
+            {
+              "dchi2_min": 0.532,
+              "s23sq_node": 0.519048,
+              "y_hat": 0.022135247183098592
+            },
+            {
+              "dchi2_min": 1.397,
+              "s23sq_node": 0.55006,
+              "y_hat": 0.022064935714285715
+            },
+            {
+              "dchi2_min": 4.505,
+              "s23sq_node": 0.569795,
+              "y_hat": 0.022029275352112677
+            }
+          ],
+          "secant_slope_048_to_055": -0.0019062617811234207
+        },
+        "dataset": "SolRea_JUNO_AC",
+        "nx": 84,
+        "ny": 68,
+        "plane": "s23_s13"
+      }
+    }
+  },
+  "theorem": "T4",
+  "title": "Reproducible analysis of Bari 2026.a (CC BY 4.0) 1D and 2D Delta chi2 tables across progressive datasets"
+}

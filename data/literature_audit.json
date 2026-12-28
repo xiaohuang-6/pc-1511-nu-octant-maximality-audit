@@ -1,0 +1,178 @@
+{
+  "audit_id": "PC-1511-primary-source-audit",
+  "bari_source_checksums": {
+    "bari2026_1D_ALL.txt.gz": "27fb12e8862e6e18b3ece97509caa2f986edbf8fb43ea8522fd152e71f6b717b",
+    "bari2026_1D_SolRea.txt.gz": "29dbe57981ee3f12ca32155af77b439bf38cd5a5074347657937c201e5fa94d3",
+    "bari2026_1D_SolRea_JUNO.txt.gz": "0105408255b276860f3aa265a8517da46b6dc4c3d22043c539c640b8fc5fc222",
+    "bari2026_1D_SolRea_JUNO_AC.txt.gz": "5ca5d990a4bbf3299f961a0ceb5c57e49fd636fda2bb6808b0d90051d42eaef6",
+    "bari2026_1D_SolRea_JUNO_ACdis.txt.gz": "8ec46db8b70fa054f7a8a887d8f1a84057dc95062f4891f1d7c5a1e5554aa64c",
+    "bari2026_2D_ALL.txt.gz": "e87e3c0ed9214fb3022474c4cfb2e1db061667e7cd3c1936ef6fd5d3311ee75a",
+    "bari2026_2D_SolRea_JUNO_AC.txt.gz": "2935b314f76725cef03bab9f3f6b8efc9702d065f7837876c41b3b98203470ac",
+    "bari2026_summary.csv": "595ea64baafe429d5d38cbe38b511cd3bf0fe6b165352fc852dbe435c49d968c"
+  },
+  "checks": [
+    {
+      "claim": "States theta_23 octant and proximity to 45 deg as one of three primary oscillation unknowns.",
+      "detail": "PDF lines ~704-722 explicitly enumerate mass ordering, theta_23 octant (>/<45 deg), and delta_CP.",
+      "id": "A01",
+      "numeric_diff": null,
+      "source": "arXiv:2211.08641v2 (card: posed)",
+      "status": "verified"
+    },
+    {
+      "claim": "Preliminary ALL NO minimum at sin^2(theta_23)=0.4908, offset(IO-NO)=+15.339022.",
+      "detail": "Verified against SHA-256-locked bari2026_1D_ALL.txt.gz (header generated 2026-11-15); grid min 0.491514 (Dchi2_NO=0.00049).",
+      "id": "A02",
+      "numeric_diff": 0.0007139999999999924,
+      "source": "global-nu.org/results.html (card: progress, CC BY 4.0)",
+      "status": "verified"
+    },
+    {
+      "claim": "Accompanying paper prints delta/pi 2sigma lower bound 0.920 vs bari2026_summary.csv 0.920501.",
+      "detail": "0.920501 rounds to 0.921 (half-up) or 0.920 (half-to-even/truncate). Also prints nominal N_sigma^alpha = sqrt(15.339) = 3.9 without non-Wilks/discrete-mode calibration.",
+      "id": "A03",
+      "numeric_diff": 0.0005009999999999737,
+      "source": "arXiv:2612.34662v1 Tab. II (post-card-check: 21 Dec 2026)",
+      "status": "discrepancy_minor_rounding"
+    },
+    {
+      "claim": "sin^2(theta_23) ALL NO=0.4908 (1s 0.4703-0.5383, 2s 0.4557-0.5594, 3s 0.4439-0.5735); IO=0.5446.",
+      "detail": "Matches bari2026_summary.csv to all printed digits (Tab. II reports '1sigma' = (3s_hi - 3s_lo)/(6*bfp): (0.573494-0.443861)/(6*0.4908) = 4.40%).",
+      "id": "A04",
+      "numeric_diff": 0.0020986145069255002,
+      "source": "arXiv:2612.34662v1 Tab. II vs CSV",
+      "status": "verified"
+    },
+    {
+      "claim": "With IC24+SK: NO sin^2(theta_23)=0.470 (+0.017/-0.013), theta_23=43.3 deg; IO=0.550 (+0.012/-0.015), 47.9 deg.",
+      "detail": "Exact arcsin(sqrt(0.470)) = 43.280 deg (prints 43.3 deg); arcsin(sqrt(0.550)) = 47.870 deg (prints 47.9 deg).",
+      "id": "A05",
+      "numeric_diff": 0.01990638375759346,
+      "source": "arXiv:2410.05380v2 Tab. 1 (card: restated)",
+      "status": "verified"
+    },
+    {
+      "claim": "Combined chi2/ndof = 1736.8/1580 (NO) vs 1747.8/1580 (IO); sum of individual fits is 1706.9/1580.",
+      "detail": "991.4+207.7+507.8 = 1706.9 (+29.9 combination penalty from shared nuisance pulls and parameter shifts); 930+200+450 = 1580; 1747.8-1736.8 = 11.0 (Fig. caption gives T = -11.03).",
+      "id": "A06",
+      "numeric_diff": 29.90000000000009,
+      "source": "arXiv:2610.12208v2 Tab. I (card: restated)",
+      "status": "verified_with_caveat"
+    },
+    {
+      "claim": "sin^2(theta_13) fixed at 0.022; sin^2(theta_23) = 0.52 (+0.03/-0.04) with octant Dchi2 = 0.3.",
+      "detail": "Note fixed sin^2(theta_13) = 0.022 (not profiled over reactor prior) and rounded 2-digit reporting (0.52 vs 0.009-0.02 shifts matter in global fits). Tab. II adds JUNO 207d -> Dchi2(IO-NO) = 15.1.",
+      "id": "A07",
+      "numeric_diff": null,
+      "source": "arXiv:2610.12208v2 Tab. I (card: restated)",
+      "status": "verified_with_caveat"
+    },
+    {
+      "claim": "Table 5 column header typo 'Delta m^2_{13} IO' and blank 1sigma C.L. cells for IO delta_CP and sin^2(theta_23).",
+      "detail": "PDF page 16 visually verified: Tab. 5 rightmost column header prints 'Delta m^2_{13} IO' (value 2.486 x 10^-3 eV^2 is |Delta m^2_{31}| IO, as text above says 'Delta m^2_{32}(NO)/|Delta m^2_{31}|(IO)'). Also both IO 1sigma C.L. cells (delta_CP and sin^2(theta_23)) are blank (consistent with global FC excluding IO at >1sigma), while NO sin^2(theta_23)=0.568 has disjoint 1sigma [0.464,0.482] U [0.532,0.582].",
+      "id": "A08",
+      "numeric_diff": null,
+      "source": "arXiv:2611.32106v2 Tab. 4 & Tab. 5 (card: restated; visually inspected p. 16)",
+      "status": "discrepancy_typo_and_blank"
+    },
+    {
+      "claim": "TM-IC23 NO sin^2(theta_23)=0.480 (+0.076/-0.015), theta_23=43.86 deg; TM-tables NO=0.480 (+0.025/-0.015), 43.83 deg.",
+      "detail": "Exact arcsin(sqrt(0.480)) = 43.854 deg (0.4796 -> 43.83 deg, 0.4801 -> 43.86 deg; rounding below 3rd decimal). IO lower octant disfavored by 3 (TM-IC23) / 2.5 (TM-tables) units of chi2; IO theta_23=47.77 deg matches 47.75 deg.",
+      "id": "A09",
+      "numeric_diff": 0.006221387977937809,
+      "source": "arXiv:2612.27390v1 Tab. 2 (post-card-check: 16 Dec 2026)",
+      "status": "verified"
+    },
+    {
+      "claim": "Global NO sin^2(theta_23)=0.546 (+0.017/-0.024), theta_23=47.64 (+0.98/-1.35) deg; IO=0.557, 48.24 deg.",
+      "detail": "Exact arcsin(sqrt(0.546))=47.639 deg; lower 1s endpoint 0.522 gives 46.26 deg vs printed 47.64-1.35=46.29 deg; IO 0.557 gives 48.27 deg vs 48.24 deg (consistent with unrounded grid values ~0.5225 and ~0.5565). Notably prefers UPPER octant in NO (>1sigma), OPPOSITE to NuFIT 7.0 (0.480) and Bari 2026.a (0.4908)!",
+      "id": "A10",
+      "numeric_diff": 0.029085772325508685,
+      "source": "arXiv:2612.18488v1 Tab. I (post-card-check: 11 Dec 2026)",
+      "status": "verified_with_rounding_note"
+    },
+    {
+      "claim": "Pre-JUNO NO sin^2(theta_23)=0.473 (1s 0.460-0.496, 3s 0.437-0.581), IO=0.545, Dchi2(IO-NO)=+5.0.",
+      "detail": "Shows post-JUNO shift in Bari from 0.473 (2025, 1.1sigma lower octant) to 0.4908 (2026.a, 0.3sigma nominal) while Dchi2(IO-NO) moved from +5.0 to +15.339.",
+      "id": "A11",
+      "numeric_diff": null,
+      "source": "arXiv:2503.07752 Tab. I (pre-JUNO baseline)",
+      "status": "verified"
+    },
+    {
+      "claim": "Joint T2K+NOvA: upper-octant BF=3.5 with reactor prior vs lower-octant BF=1.2 without reactor prior; sin^2(theta_23)=0.561 (LO min 0.470).",
+      "detail": "Directly illustrates reactor theta_13 prior role proved in Theorem 3! Removing the reactor constraint flips the Bayes-factor octant preference.",
+      "id": "A12",
+      "numeric_diff": null,
+      "source": "arXiv:2510.19888v2 (Nature 646, 818-824, 2025; card settled[2])",
+      "status": "verified"
+    },
+    {
+      "claim": "HK 10 yr (27e21 POT, 1:3): 3sigma [0,0.48]U[0.54,1] (stat), [0,0.47]U[0.55,1] (improved 2.7%), [0,0.46]U[0.56,1] (T2K 4.9%). DUNE: ~<0.47 and ~>0.55.",
+      "detail": "Visually confirmed HK Tab. 4 PDF page 13 and DUNE p. 10 text. Both HK Tab. 4 ([0.48,0.54], [0.47,0.55], [0.46,0.56]) and DUNE (~0.47, ~0.55) blind bands have midpoint 0.510, matching the exact disappearance maximum |U_mu3|^2 = 1/2 => sin^2(theta_23) = 1/(2 c_13^2) = 0.51134 proved in Theorems 1 and 5.",
+      "id": "A13",
+      "numeric_diff": null,
+      "source": "arXiv:2505.15019 Tab. 4 (visually inspected p. 13) & arXiv:2203.06100 p. 10",
+      "status": "verified"
+    }
+  ],
+  "dec2026_no_octant_divergence": {
+    "lower_octant_NO": [
+      {
+        "D23_NO": -0.02,
+        "analysis": "NuFIT 7.0 (TM-IC23)",
+        "arxiv": "2612.27390",
+        "sin2_th23_NO": 0.48
+      },
+      {
+        "D23_NO": -0.02,
+        "analysis": "NuFIT 7.0 (TM-tables)",
+        "arxiv": "2612.27390",
+        "sin2_th23_NO": 0.48
+      },
+      {
+        "D23_NO": -0.0092,
+        "analysis": "Bari 2026.a (ALL)",
+        "arxiv": "2612.34662",
+        "sin2_th23_NO": 0.4908
+      }
+    ],
+    "note": "All 3 Dec 2026 global fits (post-JUNO-207.2d) remain consistent with maximal mixing within ~1-1.5sigma nominal, and disagree on the sign of D23 in NO (0.480/0.4908 vs 0.546), while ALL agree on the upper octant in IO (0.545-0.557).",
+    "span_NO_best_fit_s23sq": 0.08799999999999997,
+    "span_global_fits_only_s23sq": 0.06600000000000006,
+    "upper_octant_NO": [
+      {
+        "D23_NO": 0.02,
+        "analysis": "SK+DeepCore+ORCA6",
+        "arxiv": "2610.12208",
+        "sin2_th23_NO": 0.52
+      },
+      {
+        "D23_NO": 0.046,
+        "analysis": "Valencia 2026",
+        "arxiv": "2612.18488",
+        "sin2_th23_NO": 0.546
+      },
+      {
+        "D23_NO": 0.036,
+        "analysis": "T2K-Gd (Bayesian)",
+        "arxiv": "2611.32106",
+        "sin2_th23_NO": 0.536
+      },
+      {
+        "D23_NO": 0.068,
+        "analysis": "T2K-Gd (FC)",
+        "arxiv": "2611.32106",
+        "sin2_th23_NO": 0.568
+      },
+      {
+        "D23_NO": 0.061,
+        "analysis": "T2K+NOvA Nature 2025",
+        "arxiv": "2510.19888",
+        "sin2_th23_NO": 0.561
+      }
+    ]
+  },
+  "n_checks": 13,
+  "n_discrepancies_flagged": 4
+}

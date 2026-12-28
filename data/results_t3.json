@@ -1,0 +1,452 @@
+{
+  "analytic_shift_arb80": {
+    "examples": [
+      {
+        "delta_s13sq": {
+          "hi": "-0.00410866046937",
+          "lo": "-0.0041086604694",
+          "mid": "-0.00410866046939",
+          "rad": "1.01184e-81"
+        },
+        "delta_s13sq_in_bari_sigma": -7.470291762522734,
+        "s13sq_match_exact_leading": {
+          "hi": "0.018071339530614",
+          "lo": "0.018071339530611",
+          "mid": "0.018071339530612",
+          "rad": "9.78900e-82"
+        },
+        "s23sq_mirror": "0.55",
+        "s23sq_true": "0.45"
+      },
+      {
+        "delta_s13sq": {
+          "hi": "-0.0025623509161",
+          "lo": "-0.00256235091613",
+          "mid": "-0.00256235091612",
+          "rad": "1.06017e-81"
+        },
+        "delta_s13sq_in_bari_sigma": -4.658819847490635,
+        "s13sq_match_exact_leading": {
+          "hi": "0.019617649083882",
+          "lo": "0.019617649083879",
+          "mid": "0.019617649083880",
+          "rad": "1.02722e-81"
+        },
+        "s23sq_mirror": "0.53",
+        "s23sq_true": "0.47"
+      },
+      {
+        "delta_s13sq": {
+          "hi": "-0.00174257543081",
+          "lo": "-0.00174257543084",
+          "mid": "-0.00174257543083",
+          "rad": "1.06723e-81"
+        },
+        "delta_s13sq_in_bari_sigma": -3.16831896513719,
+        "s13sq_match_exact_leading": {
+          "hi": "0.020437424569176",
+          "lo": "0.020437424569173",
+          "mid": "0.020437424569175",
+          "rad": "1.03429e-81"
+        },
+        "s23sq_mirror": "0.52",
+        "s23sq_true": "0.48"
+      },
+      {
+        "delta_s13sq": {
+          "hi": "-0.000819376222207",
+          "lo": "-0.00081937622221",
+          "mid": "-0.000819376222209",
+          "rad": "7.54781e-82"
+        },
+        "delta_s13sq_in_bari_sigma": -1.4897749494701251,
+        "s13sq_match_exact_leading": {
+          "hi": "0.021360623777793",
+          "lo": "0.02136062377779",
+          "mid": "0.021360623777791",
+          "rad": "7.21836e-82"
+        },
+        "s23sq_mirror": "0.5092",
+        "s23sq_true": "0.4908"
+      },
+      {
+        "delta_s13sq": {
+          "hi": "0.00189499004572",
+          "lo": "0.00189499004569",
+          "mid": "0.00189499004570",
+          "rad": "1.12181e-81"
+        },
+        "delta_s13sq_in_bari_sigma": 3.445436446728331,
+        "s13sq_match_exact_leading": {
+          "hi": "0.024074990045702",
+          "lo": "0.024074990045699",
+          "mid": "0.024074990045701",
+          "rad": "1.08887e-81"
+        },
+        "s23sq_mirror": "0.48",
+        "s23sq_true": "0.52"
+      },
+      {
+        "delta_s13sq": {
+          "hi": "0.00462129158668",
+          "lo": "0.00462129158665",
+          "mid": "0.00462129158666",
+          "rad": "1.14450e-81"
+        },
+        "delta_s13sq_in_bari_sigma": 8.402348339382412,
+        "s13sq_match_exact_leading": {
+          "hi": "0.026801291586662",
+          "lo": "0.026801291586659",
+          "mid": "0.026801291586660",
+          "rad": "1.11156e-81"
+        },
+        "s23sq_mirror": "0.45399999999999996",
+        "s23sq_true": "0.546"
+      },
+      {
+        "delta_s13sq": {
+          "hi": "0.00719888518353",
+          "lo": "0.0071988851835",
+          "mid": "0.00719888518352",
+          "rad": "8.86714e-82"
+        },
+        "delta_s13sq_in_bari_sigma": 13.088882151845544,
+        "s13sq_match_exact_leading": {
+          "hi": "0.029378885183517",
+          "lo": "0.029378885183514",
+          "mid": "0.029378885183515",
+          "rad": "8.53769e-82"
+        },
+        "s23sq_mirror": "0.43200000000000005",
+        "s23sq_true": "0.568"
+      }
+    ],
+    "formula": "s13sq_mirror = [1 - sqrt(1 - 4*(s23sq/(1-s23sq))*s13sq*(1-s13sq))] / 2",
+    "s13sq_sigma_bari2026": "0.00055",
+    "s13sq_true": "0.02218"
+  },
+  "clone_scans": [
+    {
+      "E_GeV": 0.6,
+      "L_km": 295.0,
+      "completeness_note": "Counts denote distinct solutions found numerically by the 96x144 sign-change cell scan on s13sq in [0.005,0.08], delta in [-pi,pi) plus generating-point seeding; algebraic completeness is not claimed.",
+      "delta_true_pi": 1.186,
+      "experiment": "HK_295_06_s23_0546",
+      "min_flip_oct_prob_residual_2sigma_s13": {
+        "delta_deg": -35.898073353255484,
+        "mo_branch": "NO",
+        "note": "Minimized over flip_oct, both MOs, delta in [-pi,pi), and s13sq within +-2*sigma_Bari.",
+        "residual": 0.007149714163321223,
+        "s13sq": 0.02328,
+        "s23sq": 0.45399999999999996
+      },
+      "n_flip_oct_clones_found": 2,
+      "n_nongenerating_clones_found": 3,
+      "n_solutions_found_incl_gen": 4,
+      "p_anu_target": 0.037038036313138956,
+      "p_nu_target": 0.05902458930050882,
+      "rho_gcm3": 2.6,
+      "s23sq_true": 0.546,
+      "solutions_found": [
+        {
+          "delta_deg": -31.196468641411236,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 1.3877787807814457e-17,
+          "s13_pull_bari_sigma": 7.30745409803193,
+          "s13sq": 0.02619909975391756,
+          "s23sq": 0.45399999999999996
+        },
+        {
+          "delta_deg": -149.44918485921585,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 1.5515838457795457e-17,
+          "s13_pull_bari_sigma": 8.294650688683229,
+          "s13sq": 0.026742057878775774,
+          "s23sq": 0.45399999999999996
+        },
+        {
+          "delta_deg": -34.106468418000425,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 3.469446951953614e-17,
+          "s13_pull_bari_sigma": 0.7206193500296346,
+          "s13sq": 0.0217836593574837,
+          "s23sq": 0.546
+        },
+        {
+          "delta_deg": -146.51999999999998,
+          "is_generating_point": true,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 5.003707553108401e-17,
+          "s13_pull_bari_sigma": 3.1540426835941944e-14,
+          "s13sq": 0.022180000000000016,
+          "s23sq": 0.546
+        }
+      ]
+    },
+    {
+      "E_GeV": 0.6,
+      "L_km": 295.0,
+      "completeness_note": "Counts denote distinct solutions found numerically by the 96x144 sign-change cell scan on s13sq in [0.005,0.08], delta in [-pi,pi) plus generating-point seeding; algebraic completeness is not claimed.",
+      "delta_true_pi": 1.186,
+      "experiment": "HK_295_06_s23_0480",
+      "min_flip_oct_prob_residual_2sigma_s13": {
+        "delta_deg": -146.7616235405397,
+        "mo_branch": "NO",
+        "note": "Minimized over flip_oct, both MOs, delta in [-pi,pi), and s13sq within +-2*sigma_Bari.",
+        "residual": 0.0017171124869236186,
+        "s13sq": 0.021079999999999998,
+        "s23sq": 0.52
+      },
+      "n_flip_oct_clones_found": 2,
+      "n_nongenerating_clones_found": 3,
+      "n_solutions_found_incl_gen": 4,
+      "p_anu_target": 0.031915043704109844,
+      "p_nu_target": 0.052938496855801744,
+      "rho_gcm3": 2.6,
+      "s23sq_true": 0.48,
+      "solutions_found": [
+        {
+          "delta_deg": -35.549774787355524,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 0.0,
+          "s13_pull_bari_sigma": 3.8418892779729346,
+          "s13sq": 0.020066960897114884,
+          "s23sq": 0.52
+        },
+        {
+          "delta_deg": -145.11638108135423,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 2.0816681711721685e-17,
+          "s13_pull_bari_sigma": 3.126498106249769,
+          "s13sq": 0.020460426041562625,
+          "s23sq": 0.52
+        },
+        {
+          "delta_deg": -34.15362509396363,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 3.469446951953614e-17,
+          "s13_pull_bari_sigma": 0.8219152274320833,
+          "s13sq": 0.021727946624912352,
+          "s23sq": 0.48
+        },
+        {
+          "delta_deg": -146.52000000000027,
+          "is_generating_point": true,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 2.1942709178604383e-17,
+          "s13_pull_bari_sigma": 1.8924256101565167e-14,
+          "s13sq": 0.022179999999999988,
+          "s23sq": 0.48
+        }
+      ]
+    },
+    {
+      "E_GeV": 2.0,
+      "L_km": 810.0,
+      "completeness_note": "Counts denote distinct solutions found numerically by the 96x144 sign-change cell scan on s13sq in [0.005,0.08], delta in [-pi,pi) plus generating-point seeding; algebraic completeness is not claimed.",
+      "delta_true_pi": 1.186,
+      "experiment": "NOvA_810_20_s23_0546",
+      "min_flip_oct_prob_residual_2sigma_s13": {
+        "delta_deg": -37.163163605617044,
+        "mo_branch": "NO",
+        "note": "Minimized over flip_oct, both MOs, delta in [-pi,pi), and s13sq within +-2*sigma_Bari.",
+        "residual": 0.0007607026891624977,
+        "s13sq": 0.02328,
+        "s23sq": 0.45399999999999996
+      },
+      "n_flip_oct_clones_found": 2,
+      "n_nongenerating_clones_found": 3,
+      "n_solutions_found_incl_gen": 4,
+      "p_anu_target": 0.028258610076935635,
+      "p_nu_target": 0.05540565770843841,
+      "rho_gcm3": 2.84,
+      "s23sq_true": 0.546,
+      "solutions_found": [
+        {
+          "delta_deg": -36.717643416576124,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 6.938893903907228e-18,
+          "s13_pull_bari_sigma": 2.582871369744441,
+          "s13sq": 0.02360057925335944,
+          "s23sq": 0.45399999999999996
+        },
+        {
+          "delta_deg": -149.37652434783544,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 0.0,
+          "s13_pull_bari_sigma": 8.669145642950596,
+          "s13sq": 0.026948030103622827,
+          "s23sq": 0.45399999999999996
+        },
+        {
+          "delta_deg": -39.570688714081605,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 2.2215299868541707e-17,
+          "s13_pull_bari_sigma": 4.428476242279951,
+          "s13sq": 0.019744338066746026,
+          "s23sq": 0.546
+        },
+        {
+          "delta_deg": -146.51999999999984,
+          "is_generating_point": true,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 2.0816681711721685e-17,
+          "s13_pull_bari_sigma": 1.2616170734376778e-14,
+          "s13sq": 0.022180000000000005,
+          "s23sq": 0.546
+        }
+      ]
+    },
+    {
+      "E_GeV": 2.5,
+      "L_km": 1300.0,
+      "completeness_note": "Counts denote distinct solutions found numerically by the 96x144 sign-change cell scan on s13sq in [0.005,0.08], delta in [-pi,pi) plus generating-point seeding; algebraic completeness is not claimed.",
+      "delta_true_pi": 1.186,
+      "experiment": "DUNE_1300_25_s23_0546",
+      "min_flip_oct_prob_residual_2sigma_s13": {
+        "delta_deg": -124.4455665844498,
+        "mo_branch": "NO",
+        "note": "Minimized over flip_oct, both MOs, delta in [-pi,pi), and s13sq within +-2*sigma_Bari.",
+        "residual": 0.007694006342358812,
+        "s13sq": 0.02328,
+        "s23sq": 0.45399999999999996
+      },
+      "n_flip_oct_clones_found": 2,
+      "n_nongenerating_clones_found": 3,
+      "n_solutions_found_incl_gen": 4,
+      "p_anu_target": 0.02296193154137086,
+      "p_nu_target": 0.07985954459730779,
+      "rho_gcm3": 2.848,
+      "s23sq_true": 0.546,
+      "solutions_found": [
+        {
+          "delta_deg": -148.32847508713897,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 0.0,
+          "s13_pull_bari_sigma": 8.193238183742679,
+          "s13sq": 0.026686281001058472,
+          "s23sq": 0.45399999999999996
+        },
+        {
+          "delta_deg": -30.795658655820933,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 2.8609792490763984e-17,
+          "s13_pull_bari_sigma": 9.45700157458048,
+          "s13sq": 0.027381350866019262,
+          "s23sq": 0.45399999999999996
+        },
+        {
+          "delta_deg": -146.51999999999998,
+          "is_generating_point": true,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 1.0408340855860843e-17,
+          "s13_pull_bari_sigma": 1.2616170734376778e-14,
+          "s13sq": 0.02217999999999999,
+          "s23sq": 0.546
+        },
+        {
+          "delta_deg": -32.472606072495495,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 0.0,
+          "s13_pull_bari_sigma": 0.9316516086974792,
+          "s13sq": 0.022692408384783612,
+          "s23sq": 0.546
+        }
+      ]
+    },
+    {
+      "E_GeV": 2.5,
+      "L_km": 1300.0,
+      "completeness_note": "Counts denote distinct solutions found numerically by the 96x144 sign-change cell scan on s13sq in [0.005,0.08], delta in [-pi,pi) plus generating-point seeding; algebraic completeness is not claimed.",
+      "delta_true_pi": 1.186,
+      "experiment": "DUNE_1300_25_s23_0491",
+      "min_flip_oct_prob_residual_2sigma_s13": {
+        "delta_deg": -32.81220821358377,
+        "mo_branch": "NO",
+        "note": "Minimized over flip_oct, both MOs, delta in [-pi,pi), and s13sq within +-2*sigma_Bari.",
+        "residual": 6.100886906893946e-09,
+        "s13sq": 0.02192078005684904,
+        "s23sq": 0.5092
+      },
+      "n_flip_oct_clones_found": 2,
+      "n_nongenerating_clones_found": 3,
+      "n_solutions_found_incl_gen": 4,
+      "p_anu_target": 0.020307696575244564,
+      "p_nu_target": 0.07295182654203926,
+      "rho_gcm3": 2.848,
+      "s23sq_true": 0.4908,
+      "solutions_found": [
+        {
+          "delta_deg": -146.11100169328506,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 1.0408340855860843e-17,
+          "s13_pull_bari_sigma": 1.451508608925597,
+          "s13sq": 0.02138167026509092,
+          "s23sq": 0.5092
+        },
+        {
+          "delta_deg": -32.81222828306906,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "flip_oct",
+          "residual": 6.938893903907228e-18,
+          "s13_pull_bari_sigma": 0.47130846660942133,
+          "s13sq": 0.021920780343364817,
+          "s23sq": 0.5092
+        },
+        {
+          "delta_deg": -146.52,
+          "is_generating_point": true,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 0.0,
+          "s13_pull_bari_sigma": 6.308085367188389e-15,
+          "s13sq": 0.022180000000000002,
+          "s23sq": 0.4908
+        },
+        {
+          "delta_deg": -32.426175673521115,
+          "is_generating_point": false,
+          "mo_branch": "NO",
+          "oct_branch": "same_oct",
+          "residual": 4.819909745438293e-17,
+          "s13_pull_bari_sigma": 1.0421177488485565,
+          "s13sq": 0.022753164761866704,
+          "s23sq": 0.4908
+        }
+      ]
+    }
+  ],
+  "theorem": "T3",
+  "title": "Appearance octant-theta13-delta-MO degeneracy manifold, 96x144 clone search, and both-MO wrong-octant residuals"
+}

@@ -1,0 +1,16 @@
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+Code in this repository is licensed under the Apache License, Version 2.0.
+Original text, analytical proofs, and derived tables are licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+
+Third-party data attribution:
+Files under data/bari2026_slices/ are extracted verbatim subsets of the
+Bari Group release 2026.a neutrino oscillation tables published under CC BY 4.0
+at https://global-nu.org/results.html (F. Capozzi, E. Lisi, F. Marcone,
+A. Marrone, arXiv:2612.34662 [hep-ph]). SHA-256 checksums of the original
+downloaded archives are recorded in data/bari2026_slices/source_checksums.json.
+
+Copyright 2026 Xiao Huang
