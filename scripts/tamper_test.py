@@ -1,4 +1,4 @@
-"""Adversarial tamper test suite (32 independent mutations) for PC-1511."""
+"""Adversarial tamper test suite (35 independent mutations) for PC-1511."""
 
 from __future__ import annotations
 
@@ -71,6 +71,9 @@ def main() -> None:
     add("T30", "T2 drop appearance-fit Chernoff restriction flag", lambda r: mutate_json(r / "data/results_t2.json", lambda o: o["applicability_scope"].__setitem__("does_not_apply_to_appearance_fits", False)))
     add("T31", "T2 replace interior-point MC p(t>=4) with halved Chernoff value", lambda r: mutate_json(r / "data/results_t2.json", lambda o: o["mc_validation"].__setitem__("interior_emp_p_t4", 0.02275)))
     add("T32", "T5 revert HK_FHC_dis Tab. 1 calibration to buggy 2212.2", lambda r: mutate_json(r / "data/results_t5.json", lambda o: o["calibration_events_hk_tab1"]["HK_FHC_dis"].__setitem__("total", 2212.2)))
+    add("T33", "T5 revert DUNE_FHC_app Tab. 6 calibration to uncalibrated 1985 sig", lambda r: mutate_json(r / "data/results_t5.json", lambda o: o["calibration_events_dune_tab67"]["delta_m90_tab6"]["DUNE_FHC_app"].__setitem__("sig", 1985.0)))
+    add("T34", "T5 revert DUNE_RHC_dis Tab. 7 calibration to uncalibrated 3301 rs", lambda r: mutate_json(r / "data/results_t5.json", lambda o: o["calibration_events_dune_tab67"]["delta_0_tab7_and_tab6_crosscheck"]["DUNE_RHC_dis"].__setitem__("rs", 3301.0)))
+    add("T35", "T5 inject improved > stat_only local-min violation at s23=0.480", lambda r: mutate_json(r / "data/cpp_forecast.json", lambda o: [row["results"]["DUNE_336"].__setitem__("dchi2_wo", 99.0) for row in o["scan_bari_d1186pi"] if row["tier"] == "improved" and abs(row["s23_true"] - 0.48) < 1e-9]))
 
     rejected = 0
     for tid, desc, mutator, check_man, skip_cpp in tests:

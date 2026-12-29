@@ -299,6 +299,36 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
         raise ValueError(f"T5 HK_RHC_app Tab. 2 calibration mismatch: {hkt1['HK_RHC_app']['total']} vs 1542.7")
     if len(t5["hk_narrow_rescale_sensitivity_d1186pi_improved"]) != 2:
         raise ValueError("T5 missing narrow-rescale sensitivity check")
+    # Verify DUNE Table 6/7 calibration at exact arXiv:2006.16043 Table 8 NO parameters (336 kt-MW-yr)
+    dt6 = t5["calibration_events_dune_tab67"]["delta_m90_tab6"]
+    dt7 = t5["calibration_events_dune_tab67"]["delta_0_tab7_and_tab6_crosscheck"]
+    if abs(dt6["DUNE_FHC_app"]["sig"] - 1409.0) > 5.0 or abs(dt6["DUNE_FHC_app"]["bkg"] - 362.0) > 1.0:
+        raise ValueError(f"T5 DUNE_FHC_app Tab. 6 calibration mismatch: {dt6['DUNE_FHC_app']}")
+    if abs(dt6["DUNE_RHC_app"]["sig"] - 259.0) > 5.0 or abs(dt6["DUNE_RHC_app"]["bkg"] - 216.0) > 1.0:
+        raise ValueError(f"T5 DUNE_RHC_app Tab. 6 calibration mismatch: {dt6['DUNE_RHC_app']}")
+    if abs(dt7["DUNE_FHC_dis"]["rs"] - 7235.0) > 15.0 or abs(dt7["DUNE_FHC_dis"]["ws"] - 542.0) > 5.0 or abs(dt7["DUNE_FHC_dis"]["bkg"] - 275.0) > 1.0:
+        raise ValueError(f"T5 DUNE_FHC_dis Tab. 7 calibration mismatch: {dt7['DUNE_FHC_dis']}")
+    if abs(dt7["DUNE_RHC_dis"]["rs"] - 2656.0) > 15.0 or abs(dt7["DUNE_RHC_dis"]["ws"] - 1590.0) > 5.0 or abs(dt7["DUNE_RHC_dis"]["bkg"] - 142.0) > 1.0:
+        raise ValueError(f"T5 DUNE_RHC_dis Tab. 7 calibration mismatch: {dt7['DUNE_RHC_dis']}")
+    # Independent Table 6 delta=0 cross-check (FHC 1174, RHC 317)
+    if abs(dt7["DUNE_FHC_app"]["sig"] - 1174.0) > 50.0 or abs(dt7["DUNE_RHC_app"]["sig"] - 317.0) > 15.0:
+        raise ValueError(f"T5 DUNE Tab. 6 delta=0 cross-check mismatch: {dt7['DUNE_FHC_app']['sig']}, {dt7['DUNE_RHC_app']['sig']}")
+    # Global monotonicity sanity guards across all forecast rows (catches local-minimum traps!)
+    by_ts = {(r["tier"], float(r["s23_true"])): r["results"] for r in cpp_fc["scan_bari_d1186pi"]}
+    all_s23 = sorted(set(float(r["s23_true"]) for r in cpp_fc["scan_bari_d1186pi"]))
+    for sv in all_s23:
+        for ex in ("HK_10yr", "DUNE_336", "DUNE_624", "COMB_HK_DUNE_168", "COMB_HK_DUNE_336", "COMB_HK_DUNE_624"):
+            vst = by_ts[("stat_only", sv)][ex]["dchi2_wo"]
+            vim = by_ts[("improved", sv)][ex]["dchi2_wo"]
+            vco = by_ts[("conservative", sv)][ex]["dchi2_wo"]
+            if not (vst + 1e-3 >= vim and vim + 1e-3 >= vco):
+                raise ValueError(f"T5 syst monotonicity violated at s23={sv} {ex}: st={vst} imp={vim} con={vco}")
+        for tr in ("stat_only", "improved", "conservative"):
+            rr = by_ts[(tr, sv)]
+            if not (rr["COMB_HK_DUNE_624"]["dchi2_wo"] + 1e-3 >= rr["COMB_HK_DUNE_336"]["dchi2_wo"] >= rr["COMB_HK_DUNE_168"]["dchi2_wo"] - 1e-3):
+                raise ValueError(f"T5 exposure monotonicity violated at {tr} s23={sv}")
+            if not (rr["DUNE_624"]["dchi2_wo"] + 1e-3 >= rr["DUNE_336"]["dchi2_wo"]):
+                raise ValueError(f"T5 DUNE exposure monotonicity violated at {tr} s23={sv}")
     # Also ensure cpp_forecast scan has nonzero rows and valid MO flags
     if len(cpp_fc["scan_bari_d1186pi"]) != 48:
         raise ValueError(f"Expected 48 forecast rows, got {len(cpp_fc['scan_bari_d1186pi'])}")
@@ -333,8 +363,10 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
         "t3_solutions_found_total": total_sols_found,
         "t4_datasets_verified": 3,
         "t4_all_offset_io_minus_no": t4["profiles_1d"]["ALL"]["offset_io_minus_no"],
+        "t5_dune_tab67_calibrated": True,
         "t5_forecast_rows": len(cpp_fc["scan_bari_d1186pi"]),
         "t5_hk_tab2_dis_calibrated": True,
+        "t5_monotonicity_ok": True,
         "t5_mp80_asym_hi_gt_lo": bool(d_hi > d_lo),
         "audit_checks": aud["n_checks"],
         "audit_discrepancies_flagged": aud["n_discrepancies_flagged"],

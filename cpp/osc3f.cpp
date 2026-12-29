@@ -487,6 +487,7 @@ struct ChannelSpec {
     double Ye;
     std::vector<double> E_centers;
     std::vector<double> sig_unosc;
+    std::vector<double> ws_unosc;   // optional wrong-sign oscillating component (empty if N/A)
     std::vector<double> bkg;
     int norm_idx;      // nuisance index for signal normalization
     int xsec_e_idx;    // nuisance index for nu_e/nubar_e xsec ratio (-1 if N/A)
@@ -547,8 +548,8 @@ std::vector<ChannelSpec> build_hk(double years_frac = 1.0, bool narrow_dis_sensi
     auto hk_rhc_app_u = make_flux(E, 0.60, 0.14, 0.22, 30433.0 * years_frac);
     auto hk_rhc_app_b = make_flux(E, 0.66, 0.20, 0.32, 749.5 * years_frac);
 
-    chs.push_back({"HK_FHC_app", true,  false, 295.0, 2.6, 0.5, E, hk_fhc_app_u, hk_fhc_app_b, 0, 1, +0.5, 2, 3});
-    chs.push_back({"HK_RHC_app", true,  true,  295.0, 2.6, 0.5, E, hk_rhc_app_u, hk_rhc_app_b, 0, 1, -0.5, 2, 3});
+    chs.push_back({"HK_FHC_app", true,  false, 295.0, 2.6, 0.5, E, hk_fhc_app_u, {}, hk_fhc_app_b, 0, 1, +0.5, 2, 3});
+    chs.push_back({"HK_RHC_app", true,  true,  295.0, 2.6, 0.5, E, hk_rhc_app_u, {}, hk_rhc_app_b, 0, 1, -0.5, 2, 3});
 
     if (narrow_dis_sensitivity) {
         // Sensitivity check only: narrow 0.25-1.15 GeV template rescaled to Table 2 oscillated totals
@@ -557,55 +558,88 @@ std::vector<ChannelSpec> build_hk(double years_frac = 1.0, bool narrow_dis_sensi
         auto hk_fhc_dis_b_n = make_flux(E, 0.70, 0.22, 0.32, 320.0 * years_frac);
         auto hk_rhc_unosc_n = make_flux(E, 0.60, 0.14, 0.22, 73673.9 * years_frac);
         auto hk_rhc_dis_b_n = make_flux(E, 0.72, 0.22, 0.32, 480.0 * years_frac);
-        chs.push_back({"HK_FHC_dis", false, false, 295.0, 2.6, 0.5, E, hk_fhc_unosc_n, hk_fhc_dis_b_n, 4, -1, 0.0, 5, 3});
-        chs.push_back({"HK_RHC_dis", false, true,  295.0, 2.6, 0.5, E, hk_rhc_unosc_n, hk_rhc_dis_b_n, 4, -1, 0.0, 5, 3});
+        chs.push_back({"HK_FHC_dis", false, false, 295.0, 2.6, 0.5, E, hk_fhc_unosc_n, {}, hk_fhc_dis_b_n, 4, -1, 0.0, 5, 3});
+        chs.push_back({"HK_RHC_dis", false, true,  295.0, 2.6, 0.5, E, hk_rhc_unosc_n, {}, hk_rhc_dis_b_n, 4, -1, 0.0, 5, 3});
     } else {
         auto hk_fhc_unosc = make_dis_flux(0.60, 0.16, 0.26, 0.70, 0.85, 23898.3 * years_frac);
         auto hk_fhc_dis_b = make_dis_flux(0.95, 0.30, 0.70, 0.40, 0.90, 489.7 * years_frac);
         auto hk_rhc_unosc = make_dis_flux(0.60, 0.16, 0.26, 0.55, 0.75, 25137.4 * years_frac);
         auto hk_rhc_dis_b = make_dis_flux(1.00, 0.35, 0.75, 0.50, 0.95, 4267.2 * years_frac);
-        chs.push_back({"HK_FHC_dis", false, false, 295.0, 2.6, 0.5, Edis, hk_fhc_unosc, hk_fhc_dis_b, 4, -1, 0.0, 5, 3});
-        chs.push_back({"HK_RHC_dis", false, true,  295.0, 2.6, 0.5, Edis, hk_rhc_unosc, hk_rhc_dis_b, 4, -1, 0.0, 5, 3});
+        chs.push_back({"HK_FHC_dis", false, false, 295.0, 2.6, 0.5, Edis, hk_fhc_unosc, {}, hk_fhc_dis_b, 4, -1, 0.0, 5, 3});
+        chs.push_back({"HK_RHC_dis", false, true,  295.0, 2.6, 0.5, Edis, hk_rhc_unosc, {}, hk_rhc_dis_b, 4, -1, 0.0, 5, 3});
     }
     return chs;
 }
 
-// Build DUNE broadband (1300 km, rho=2.848 g/cm^3, 1:1 FHC:RHC).
-// exposure_scale = 1.0 corresponds to nominal 336 kt-MW-yr (40 kt * 1.2 MW * 7 yr, 3.5+3.5 yr);
-// Phase I (168 kt-MW-yr) uses 0.5; Phase II 10-yr (624 kt-MW-yr) uses 624.0/336.0.
-// Unoscillated yields calibrated to published DUNE TDR/Snowmass scale (~1500 FHC app, ~700 RHC app,
-// ~9000 FHC dis, ~5500 RHC dis oscillated at 336 kt-MW-yr).
+// Build DUNE broadband (1300 km, rho=2.848 g/cm^3, 1:1 FHC:RHC, 25 bins spanning 0.5-10.0 GeV).
+// Nominal 336 kt-MW-yr = 7 yr staged (Table 5 of arXiv:2006.16043: 3.5 FHC + 3.5 RHC);
+// Phase I (168 kt-MW-yr) uses 0.5; 10 yr staged (624 kt-MW-yr) uses 624.0/336.0;
+// 15 yr staged (1104 kt-MW-yr) uses 1104.0/336.0.
+// Calibrated at exact arXiv:2006.16043 Table 8 NO params (theta12=0.5903, theta23=0.866,
+// theta13=0.150, dm21=7.39e-5, dm32=2.451e-3 [dm31=2.5249e-3], rho=2.848) to:
+//   Table 6 (0.5-10.0 GeV, delta=-pi/2, NO):
+//     FHC app: 1395 RS nu_e + 14 WS nubar_e = 1409 sig; 362 bkg (228+84+35+15)
+//     RHC app:  164 RS nubar_e + 95 WS nu_e = 259 sig; 216 bkg (printed total; cols sum 213)
+//   Table 7 (0.5-10.0 GeV, delta=0, NO):
+//     FHC dis: 7235 RS nu_mu + 542 WS nubar_mu; 275 non-mu bkg (213+53+9)
+//     RHC dis: 2656 RS nubar_mu + 1590 WS nu_mu; 142 non-mu bkg (109+31+2)
+// Wrong-sign oscillating components sit in ws_unosc (exact unmagnetized LArTPC bin sum RS+WS+bkg).
+// No energy-resolution smearing kernel is applied (disclosed effective-model limitation).
 std::vector<ChannelSpec> build_dune(double kt_mw_yr = 336.0) {
     double sc = kt_mw_yr / 336.0;
     std::vector<ChannelSpec> chs;
     std::vector<double> E;
-    for (int i = 0; i < 20; ++i) E.push_back(0.625 + 0.22 * i);  // 0.625 to 4.805 GeV
+    for (int i = 0; i < 22; ++i) E.push_back(0.625 + 0.25 * i);  // 0.625..5.875 (0.5-6.0 GeV)
+    E.push_back(6.5); E.push_back(7.5); E.push_back(9.0);         // 6.0-10.0 GeV tail
 
-    auto make_broad = [&](double E0, double sig_lo, double sig_hi, double total) {
+    auto make_app = [&](double E0, double sig_lo, double sig_hi, double tail_amp, double tail_sc, double total) {
         std::vector<double> v(E.size(), 0.0);
         double s = 0.0;
         for (size_t i = 0; i < E.size(); ++i) {
             double sg = (E[i] < E0) ? sig_lo : sig_hi;
-            v[i] = std::pow(E[i] / E0, 0.6) * std::exp(-0.5 * std::pow((E[i] - E0) / sg, 2.0));
+            double pk = std::pow(E[i] / E0, 0.7) * std::exp(-0.5 * std::pow((E[i] - E0) / sg, 2.0));
+            double tl = (E[i] > 2.5) ? tail_amp * std::exp(-(E[i] - 2.5) / tail_sc) : 0.0;
+            v[i] = pk + tl;
             s += v[i];
         }
         for (auto& x : v) x *= total / s;
         return v;
     };
 
-    auto d_fhc_app_u = make_broad(2.45, 0.90, 1.35, 29000.0 * sc);
-    auto d_fhc_app_b = make_broad(2.50, 1.10, 1.60, 420.0 * sc);
-    auto d_rhc_app_u = make_broad(2.45, 0.90, 1.35, 19500.0 * sc);
-    auto d_rhc_app_b = make_broad(2.50, 1.10, 1.60, 310.0 * sc);
-    auto d_fhc_dis_u = make_broad(2.55, 0.95, 1.45, 24000.0 * sc);
-    auto d_fhc_dis_b = make_broad(2.20, 1.00, 1.60, 350.0 * sc);
-    auto d_rhc_dis_u = make_broad(2.55, 0.95, 1.45, 15000.0 * sc);
-    auto d_rhc_dis_b = make_broad(2.20, 1.00, 1.60, 260.0 * sc);
+    auto make_dis = [&](double E0, double sig_lo, double sig_hi, double tail_amp, double tail_sc, double total) {
+        std::vector<double> v(E.size(), 0.0);
+        double s = 0.0;
+        for (size_t i = 0; i < E.size(); ++i) {
+            double sg = (E[i] < E0) ? sig_lo : sig_hi;
+            double pk = std::pow(E[i] / E0, 0.9) * std::exp(-0.5 * std::pow((E[i] - E0) / sg, 2.0));
+            double tl = (E[i] > 2.0) ? tail_amp * std::exp(-(E[i] - 2.0) / tail_sc) : 0.0;
+            v[i] = pk + tl;
+            s += v[i];
+        }
+        for (auto& x : v) x *= total / s;
+        return v;
+    };
 
-    chs.push_back({"DUNE_FHC_app", true,  false, 1300.0, 2.848, 0.5, E, d_fhc_app_u, d_fhc_app_b, 6, 7, +0.5, 8, 9});
-    chs.push_back({"DUNE_RHC_app", true,  true,  1300.0, 2.848, 0.5, E, d_rhc_app_u, d_rhc_app_b, 6, 7, -0.5, 8, 9});
-    chs.push_back({"DUNE_FHC_dis", false, false, 1300.0, 2.848, 0.5, E, d_fhc_dis_u, d_fhc_dis_b, 10, -1, 0.0, 11, 9});
-    chs.push_back({"DUNE_RHC_dis", false, true,  1300.0, 2.848, 0.5, E, d_rhc_dis_u, d_rhc_dis_b, 10, -1, 0.0, 11, 9});
+    auto d_fhc_app_u  = make_app(2.60, 0.95, 1.25, 0.08, 2.2, 21102.8 * sc);
+    auto d_fhc_app_ws = make_app(2.60, 0.95, 1.25, 0.10, 2.5,   719.4 * sc);
+    auto d_fhc_app_b  = make_app(2.60, 1.20, 2.00, 0.30, 3.8,   362.0 * sc);
+
+    auto d_rhc_app_u  = make_app(2.60, 0.95, 1.25, 0.08, 2.2,  8436.0 * sc);
+    auto d_rhc_app_ws = make_app(3.20, 1.20, 1.90, 0.30, 3.2,  1730.5 * sc);
+    auto d_rhc_app_b  = make_app(2.60, 1.20, 2.00, 0.30, 3.8,   216.0 * sc);
+
+    auto d_fhc_dis_u  = make_dis(2.05, 0.85, 1.35, 0.32, 3.0, 28758.5 * sc);
+    auto d_fhc_dis_ws = make_dis(2.60, 1.15, 1.90, 0.45, 3.8,  1830.0 * sc);
+    auto d_fhc_dis_b  = make_dis(2.40, 1.10, 2.00, 0.35, 3.5,   275.0 * sc);
+
+    auto d_rhc_dis_u  = make_dis(2.05, 0.85, 1.35, 0.25, 2.8, 10455.7 * sc);
+    auto d_rhc_dis_ws = make_dis(3.20, 1.30, 2.20, 0.55, 4.2,  4908.1 * sc);
+    auto d_rhc_dis_b  = make_dis(2.40, 1.10, 2.00, 0.35, 3.5,   142.0 * sc);
+
+    chs.push_back({"DUNE_FHC_app", true,  false, 1300.0, 2.848, 0.5, E, d_fhc_app_u, d_fhc_app_ws, d_fhc_app_b, 6, 7, +0.5, 8, 9});
+    chs.push_back({"DUNE_RHC_app", true,  true,  1300.0, 2.848, 0.5, E, d_rhc_app_u, d_rhc_app_ws, d_rhc_app_b, 6, 7, -0.5, 8, 9});
+    chs.push_back({"DUNE_FHC_dis", false, false, 1300.0, 2.848, 0.5, E, d_fhc_dis_u, d_fhc_dis_ws, d_fhc_dis_b, 10, -1, 0.0, 11, 9});
+    chs.push_back({"DUNE_RHC_dis", false, true,  1300.0, 2.848, 0.5, E, d_rhc_dis_u, d_rhc_dis_ws, d_rhc_dis_b, 10, -1, 0.0, 11, 9});
     return chs;
 }
 
@@ -629,8 +663,12 @@ std::vector<double> predict_channel(const ChannelSpec& c, const FastParams& p,
     for (int i = 0; i < n; ++i) {
         double Eeff = c.E_centers[i] * std::max(0.5, 1.0 + es);
         OscResult r = osc_probs_fast(p, Eeff, c.L_km, c.rho_gcm3, c.Ye, c.is_anti);
-        double P = c.is_app ? r.p_me : r.p_mm;
-        pred[i] = std::max(1e-9, sig_scale * c.sig_unosc[i] * P + bkg_scale * c.bkg[i]);
+        double sig = c.sig_unosc[i] * (c.is_app ? r.p_me : r.p_mm);
+        if (!c.ws_unosc.empty() && c.ws_unosc[i] > 0.0) {
+            OscResult rw = osc_probs_fast(p, Eeff, c.L_km, c.rho_gcm3, c.Ye, !c.is_anti);
+            sig += c.ws_unosc[i] * (c.is_app ? rw.p_me : rw.p_mm);
+        }
+        pred[i] = std::max(1e-9, sig_scale * sig + bkg_scale * c.bkg[i]);
     }
     return pred;
 }
@@ -664,8 +702,12 @@ double profiled_chi2(const std::vector<ChannelSpec>& chs,
         const auto& c = chs[ic];
         for (size_t i = 0; i < c.E_centers.size(); ++i) {
             OscResult r0 = osc_probs_fast(p, c.E_centers[i], c.L_km, c.rho_gcm3, c.Ye, c.is_anti);
-            double P0 = c.is_app ? r0.p_me : r0.p_mm;
-            S0[off] = c.sig_unosc[i] * P0;
+            double s_val = c.sig_unosc[i] * (c.is_app ? r0.p_me : r0.p_mm);
+            if (!c.ws_unosc.empty() && c.ws_unosc[i] > 0.0) {
+                OscResult rw0 = osc_probs_fast(p, c.E_centers[i], c.L_km, c.rho_gcm3, c.Ye, !c.is_anti);
+                s_val += c.ws_unosc[i] * (c.is_app ? rw0.p_me : rw0.p_mm);
+            }
+            S0[off] = s_val;
             B0[off] = c.bkg[i];
             y0[off] = obs[ic][i];
             ch_of[off] = static_cast<int>(ic);
@@ -715,7 +757,12 @@ double profiled_chi2(const std::vector<ChannelSpec>& chs,
                 for (size_t i = 0; i < c.E_centers.size(); ++i, ++idx) {
                     double Eeff = c.E_centers[i] * std::max(0.5, 1.0 + es);
                     OscResult r = osc_probs_fast(p, Eeff, c.L_km, c.rho_gcm3, c.Ye, c.is_anti);
-                    S_out[idx] = c.sig_unosc[i] * (c.is_app ? r.p_me : r.p_mm);
+                    double s_val = c.sig_unosc[i] * (c.is_app ? r.p_me : r.p_mm);
+                    if (!c.ws_unosc.empty() && c.ws_unosc[i] > 0.0) {
+                        OscResult rw = osc_probs_fast(p, Eeff, c.L_km, c.rho_gcm3, c.Ye, !c.is_anti);
+                        s_val += c.ws_unosc[i] * (c.is_app ? rw.p_me : rw.p_mm);
+                    }
+                    S_out[idx] = s_val;
                 }
             }
         }
@@ -772,6 +819,10 @@ double profiled_chi2(const std::vector<ChannelSpec>& chs,
                             double Eeff = c.E_centers[i] * std::max(0.5, 1.0 + eta[k] + h);
                             OscResult r = osc_probs_fast(p, Eeff, c.L_km, c.rho_gcm3, c.Ye, c.is_anti);
                             double sp_val = c.sig_unosc[i] * (c.is_app ? r.p_me : r.p_mm);
+                            if (!c.ws_unosc.empty() && c.ws_unosc[i] > 0.0) {
+                                OscResult rw = osc_probs_fast(p, Eeff, c.L_km, c.rho_gcm3, c.Ye, !c.is_anti);
+                                sp_val += c.ws_unosc[i] * (c.is_app ? rw.p_me : rw.p_mm);
+                            }
                             J[a][idx] = sc * (sp_val - S_cur[idx]) / h;
                         }
                     } else {
@@ -894,8 +945,11 @@ MinResult minimize_wrong_octant(const std::vector<ChannelSpec>& chs,
     // Note: in IO, matching disappearance requires dm31_IO ~ -(dm31_NO - dm21) or -(dm31_NO - 2*dm21)
     double abs_dm31_true = std::fabs(pt.dm31);
 
+    // Include boundary 0.50, naive mirror 1-s23, and 3-flavor disappearance mirror 1.02268-s23
     std::vector<double> s23_grid;
     for (int i = 0; i < 5; ++i) s23_grid.push_back(s23_lo + (s23_hi - s23_lo) * i / 4.0);
+    double s23_dis_mir = std::clamp(2.0 * (0.5 / (1.0 - pt.s13sq)) - pt.s23sq, s23_lo, s23_hi);
+    s23_grid.push_back(s23_dis_mir);
     std::vector<double> s13_grid;
     if (s13_sigma > 0.0 && s13_sigma < 0.005) {
         s13_grid = {std::max(0.012, pt.s13sq - 4.0 * s13_sigma),
@@ -912,26 +966,11 @@ MinResult minimize_wrong_octant(const std::vector<ChannelSpec>& chs,
         return profiled_chi2(chs, obs, q, syst, pt.s13sq, s13_sigma, pt.dm31, dm31_sigma);
     };
 
-    // Check BOTH MOs exhaustively with wider s13 seeds and 8-pass coordinate polish
-    MinResult global_best{1e30, s23_mirror, pt.delta / static_cast<double>(PI), pt.s13sq, pt.dm31, false};
-    for (bool try_io : {false, true}) {
-        double dm_cand = try_io ? -(abs_dm31_true - pt.dm21) : abs_dm31_true;
-        if (try_io == (pt.dm31 < 0.0)) dm_cand = pt.dm31;
-        MinResult ob{1e30, s23_mirror, pt.delta / static_cast<double>(PI), pt.s13sq, dm_cand, try_io};
-        for (double s23 : s23_grid) {
-            for (double s13 : s13_grid) {
-                for (int id = 0; id < 12; ++id) {
-                    double d_pi = (2.0 * id) / 12.0;
-                    double v = eval_pt(s23, d_pi, s13, dm_cand);
-                    if (v < ob.chi2) ob = {v, s23, d_pi, s13, dm_cand, try_io};
-                }
-            }
-        }
-        // Coordinate pattern search refinement in (s23, d_pi, s13, dm31)
+    auto polish = [&](MinResult ob) {
         double ds23 = 0.012, dd = 0.12;
         double ds13 = (s13_sigma > 0.0 && s13_sigma < 0.005) ? 1.2 * s13_sigma : 0.0015;
         double ddm = 1.5e-5;
-        for (int pass = 0; pass < 8; ++pass) {
+        for (int pass = 0; pass < 9; ++pass) {
             for (int dir : {-1, 1}) {
                 double ns23 = std::clamp(ob.s23sq + dir * ds23, s23_lo, s23_hi);
                 double v = eval_pt(ns23, ob.delta_pi, ob.s13sq, ob.dm31);
@@ -954,7 +993,43 @@ MinResult minimize_wrong_octant(const std::vector<ChannelSpec>& chs,
             }
             ds23 *= 0.5; dd *= 0.5; ds13 *= 0.5; ddm *= 0.5;
         }
-        if (ob.chi2 < global_best.chi2) global_best = ob;
+        return ob;
+    };
+
+    // Check BOTH MOs exhaustively and polish multiple distinct basins (boundary 0.50,
+    // best interior wrong-octant basin, and best alternate mirror/delta basin) so the
+    // optimizer never gets trapped on the 0.50 wall when the mirror clone lies deeper.
+    MinResult global_best{1e30, s23_mirror, pt.delta / static_cast<double>(PI), pt.s13sq, pt.dm31, false};
+    for (bool try_io : {false, true}) {
+        double dm_cand = try_io ? -(abs_dm31_true - pt.dm21) : abs_dm31_true;
+        if (try_io == (pt.dm31 < 0.0)) dm_cand = pt.dm31;
+        MinResult b_bnd{1e30, 0.5, pt.delta / static_cast<double>(PI), pt.s13sq, dm_cand, try_io};
+        MinResult b_int{1e30, s23_mirror, pt.delta / static_cast<double>(PI), pt.s13sq, dm_cand, try_io};
+        MinResult b_alt{1e30, s23_dis_mir, pt.delta / static_cast<double>(PI), pt.s13sq, dm_cand, try_io};
+        for (double s23 : s23_grid) {
+            bool is_bnd = std::fabs(s23 - 0.5) < 1e-9;
+            for (double s13 : s13_grid) {
+                for (int id = 0; id < 12; ++id) {
+                    double d_pi = (2.0 * id) / 12.0;
+                    double v = eval_pt(s23, d_pi, s13, dm_cand);
+                    if (is_bnd) {
+                        if (v < b_bnd.chi2) b_bnd = {v, s23, d_pi, s13, dm_cand, try_io};
+                    } else if (v < b_int.chi2) {
+                        b_alt = b_int;
+                        b_int = {v, s23, d_pi, s13, dm_cand, try_io};
+                    } else if (v < b_alt.chi2 && (std::fabs(s23 - b_int.s23sq) > 0.012 ||
+                               std::fabs(std::fmod(d_pi - b_int.delta_pi + 3.0, 2.0) - 1.0) > 0.30)) {
+                        b_alt = {v, s23, d_pi, s13, dm_cand, try_io};
+                    }
+                }
+            }
+        }
+        for (const auto& seed : {b_bnd, b_int, b_alt}) {
+            if (seed.chi2 < 1e29) {
+                MinResult ref = polish(seed);
+                if (ref.chi2 < global_best.chi2) global_best = ref;
+            }
+        }
     }
     return global_best;
 }
@@ -1017,9 +1092,44 @@ void run_forecast() {
               << "    \"hk_dis_E_range_GeV\": [0.25, 2.95], \"hk_dis_bins\": 28,\n"
               << "    \"hk_dis_unosc_RS_FHC\": 23898.3, \"hk_dis_unosc_RS_RHC\": 25137.4,\n"
               << "    \"dune_phase1_kt_mw_yr\": 168.0, \"dune_nominal_kt_mw_yr\": 336.0, \"dune_phase2_kt_mw_yr\": 624.0,\n"
+              << "    \"dune_E_range_GeV\": [0.5, 10.0], \"dune_bins\": 25,\n"
               << "    \"dune_fhc_rhc_ratio\": \"1:1\", \"dune_L_km\": 1300.0, \"dune_rho_gcm3\": 2.848,\n"
-              << "    \"note\": \"Asimov binned-Poisson effective model; HK 1Rmu spans 0.25-2.95 GeV (28 bins, matching arXiv:2505.15019 Fig. 2) calibrated to Table 2 oscillated yields (8845.1 FHC, 12027.1 col-sum RHC); wrong-sign and minor non-RS components sit in bkg templates (not separately oscillated). Minimizes over wrong octant, both MOs, delta_CP, sin2_th13, dm31, and stated Gaussian nuisance pulls.\"\n"
+              << "    \"note\": \"Asimov binned-Poisson effective model (no energy-resolution smearing kernel); HK 1Rmu spans 0.25-2.95 GeV (28 bins, matching arXiv:2505.15019 Fig. 2) calibrated to Table 2 oscillated yields (8845.1 FHC, 12027.1 col-sum RHC; WS/other in bkg). DUNE spans 0.5-10.0 GeV (25 bins, matching arXiv:2006.16043 Figs. 10-11) calibrated at Table 8 NO params to Table 6 (delta=-pi/2: 1409/259 sig, 362/216 bkg) and Table 7 (delta=0: 7235+542/2656+1590, 275/142 non-mu bkg) with exact RS+WS oscillating sums inside each unmagnetized LArTPC bin. Minimizes over wrong octant (multi-basin: boundary + interior + alt mirror), both MOs, delta_CP, sin2_th13, dm31, and stated Gaussian nuisance pulls.\"\n"
               << "  },\n";
+    std::cout << "  \"calibration_events_dune_tab67\": {\n";
+    {
+        double s12t8 = std::pow(std::sin(0.5903), 2.0);
+        double s23t8 = std::pow(std::sin(0.866), 2.0);
+        double s13t8 = std::pow(std::sin(0.150), 2.0);
+        FastParams pt6{s12t8, s13t8, s23t8, -0.5 * static_cast<double>(PI), 7.39e-5, 2.451e-3 + 7.39e-5};
+        FastParams pt7{s12t8, s13t8, s23t8, 0.0, 7.39e-5, 2.451e-3 + 7.39e-5};
+        auto dump_d = [&](const char* key, const FastParams& fp) {
+            std::cout << "    \"" << key << "\": {";
+            for (size_t i = 0; i < dune_nom.size(); ++i) {
+                const auto& c = dune_nom[i];
+                double rs = 0.0, ws = 0.0, btot = 0.0;
+                for (size_t b = 0; b < c.E_centers.size(); ++b) {
+                    auto r = osc_probs_fast(fp, c.E_centers[b], c.L_km, c.rho_gcm3, c.Ye, c.is_anti);
+                    rs += c.sig_unosc[b] * (c.is_app ? r.p_me : r.p_mm);
+                    if (!c.ws_unosc.empty() && c.ws_unosc[b] > 0.0) {
+                        auto rw = osc_probs_fast(fp, c.E_centers[b], c.L_km, c.rho_gcm3, c.Ye, !c.is_anti);
+                        ws += c.ws_unosc[b] * (c.is_app ? rw.p_me : rw.p_mm);
+                    }
+                    btot += c.bkg[b];
+                }
+                std::cout << "\"" << c.name << "\": {\"rs\": " << rs << ", \"ws\": " << ws
+                          << ", \"sig\": " << (rs + ws) << ", \"bkg\": " << btot
+                          << ", \"total\": " << (rs + ws + btot) << "}"
+                          << (i + 1 < dune_nom.size() ? ", " : "");
+            }
+            std::cout << "}";
+        };
+        dump_d("delta_m90_tab6", pt6);
+        std::cout << ",\n";
+        dump_d("delta_0_tab7_and_tab6_crosscheck", pt7);
+        std::cout << "\n";
+    }
+    std::cout << "  },\n";
     std::cout << "  \"calibration_events_hk_tab1\": {\n";
     for (size_t i = 0; i < hk10.size(); ++i) {
         double tot = sum_vec(predict_channel(hk10[i], phkt1, z0));
@@ -1152,6 +1262,23 @@ void run_forecast() {
                   << ", \"COMB_624\": " << r_p2.chi2
                   << ", \"synergy_336\": " << (r_co.chi2 - r_hk.chi2 - r_du.chi2) << "}"
                   << (i + 1 < nar_pts.size() ? "," : "") << "\n";
+    }
+    std::cout << "  ],\n";
+
+    // DUNE 15 yr staged (1104 kt-MW-yr, arXiv:2006.16043 Table 5 / Snowmass ~1000 kt-MW-yr scale)
+    auto dune15 = build_dune(1104.0);
+    std::vector<ChannelSpec> comb_p15 = hk10;
+    comb_p15.insert(comb_p15.end(), dune15.begin(), dune15.end());
+    std::vector<double> p15_pts = {0.48, 0.546, 0.568};
+    std::cout << "  \"dune_1104_check_d1186pi_improved\": [\n";
+    for (size_t i = 0; i < p15_pts.size(); ++i) {
+        double s23 = p15_pts[i];
+        FastParams pt{s12sq_0, s13sq_0, s23, 1.186 * static_cast<double>(PI), dm21_0, dm31_0};
+        auto r_du = minimize_wrong_octant(dune15, gen_obs(dune15, pt), pt, imp, s13_sig_bari, 0.0);
+        auto r_co = minimize_wrong_octant(comb_p15, gen_obs(comb_p15, pt), pt, imp, s13_sig_bari, 0.0);
+        std::cout << "    {\"s23_true\": " << s23 << ", \"DUNE_1104\": " << r_du.chi2
+                  << ", \"COMB_HK_DUNE_1104\": " << r_co.chi2 << "}"
+                  << (i + 1 < p15_pts.size() ? "," : "") << "\n";
     }
     std::cout << "  ],\n";
 

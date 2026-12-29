@@ -1,6 +1,6 @@
 {
-  "audit_checks": 13,
-  "audit_discrepancies_flagged": 4,
+  "audit_checks": 14,
+  "audit_discrepancies_flagged": 5,
   "cpp_live_recompiled": true,
   "manifest_sha256_verified": 39,
   "problem": "PC-001511",
@@ -12,7 +12,9 @@
   "t3_solutions_found_total": 20,
   "t4_all_offset_io_minus_no": 15.339022,
   "t4_datasets_verified": 3,
+  "t5_dune_tab67_calibrated": true,
   "t5_forecast_rows": 48,
   "t5_hk_tab2_dis_calibrated": true,
+  "t5_monotonicity_ok": true,
   "t5_mp80_asym_hi_gt_lo": true
 }

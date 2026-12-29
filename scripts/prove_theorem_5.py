@@ -110,14 +110,21 @@ def main() -> None:
             "T2K_4p9pct_3sigma": "[0, 0.46] U [0.56, 1]",
             "T2K_4p9pct_5sigma": "[0, 0.43] U [0.59, 1]",
         },
+        "DUNE_2006_16043_Fig20_10yr_624_NO": {
+            "exposure_kt_mw_yr": 624,
+            "approx_3sigma_band_visual": "[~0.468, ~0.548] (with sin^2 2theta_13 = 0.088 +/- 0.003, i.e. sigma(s13^2) ~ 0.00078)",
+            "approx_sqrt_dchi2_at_0568_visual": "~4.6-4.8 (Delta chi2 ~ 21-23)",
+        },
         "DUNE_Snowmass_arXiv_2203_06100_p10": {
-            "stated_significant_sensitivity": "sin^2(theta_23) < ~0.47 and > ~0.55",
+            "stated_significant_sensitivity": "sin^2(theta_23) < ~0.47 and > ~0.55 (text follows ~1000 kt-MW-yr discussion; Table 5 of 2006.16043 maps 15 yr staged = 1104 kt-MW-yr)",
         },
         "our_effective_model_note": (
-            "Our binned-Poisson C++17 model is calibrated to published event counts and "
-            "explicitly profiles over wrong octant, both MOs, delta_CP, sin^2(theta_13), dm31, "
-            "and stated Gaussian pulls. Differences relative to full collaboration MC (energy "
-            "smearing kernels, multi-ring samples, ND covariance matrices) are explicitly expected "
+            "Our binned-Poisson C++17 effective model is calibrated to published event counts "
+            "(HK: arXiv:2505.15019 Tab. 1/2 & Fig. 2; DUNE: arXiv:2006.16043 Tab. 6/7/8 & Figs. 10-11, "
+            "with RS+WS oscillating sums inside each unmagnetized LArTPC bin) and explicitly profiles "
+            "over wrong octant (multi-basin), both MOs, delta_CP, sin^2(theta_13), dm31, and stated "
+            "Gaussian pulls. No energy-resolution smearing kernel, multi-ring decomposition, or ND "
+            "covariance matrix is included; differences relative to full collaboration MC are expected "
             "and disclosed."
         ),
     }
@@ -173,8 +180,10 @@ def main() -> None:
         "theorem": "T5",
         "title": "Combined DUNE + Hyper-Kamiokande Asimov octant-sensitivity forecast under stated systematics (both octants and both MOs profiled)",
         "model_assumptions": fc["model_assumptions"],
+        "calibration_events_dune_tab67": fc["calibration_events_dune_tab67"],
         "calibration_events_hk_tab1": fc["calibration_events_hk_tab1"],
         "calibration_events_s23_0528_d150pi": fc["calibration_events_s23_0528_d150pi"],
+        "dune_1104_check_d1186pi_improved": fc["dune_1104_check_d1186pi_improved"],
         "hk_narrow_rescale_sensitivity_d1186pi_improved": fc["hk_narrow_rescale_sensitivity_d1186pi_improved"],
         "fast_double_vs_long_double_max_err": fc["fast_double_vs_long_double_max_err"],
         "disappearance_center_s23sq_arb80": co.arb_bounds(s23_dis_center_arb, 14),
@@ -204,6 +213,12 @@ def main() -> None:
     for b in dec2026_benchmarks:
         print(f"  {b['label']:18s} s23={b['s23_true']:.4f}: HK={b['HK_10yr_dchi2']:.2f} DU336={b['DUNE_336_dchi2']:.2f} C336={b['COMB_336_dchi2']:.2f} (syn={b['COMB_336_synergy']:+.2f}) C624={b['COMB_624_dchi2']:.2f}")
     print("  HK_TAB1_CAL:", {k: round(v["total"], 1) for k, v in fc["calibration_events_hk_tab1"].items()})
+    dt6 = fc["calibration_events_dune_tab67"]["delta_m90_tab6"]
+    dt7 = fc["calibration_events_dune_tab67"]["delta_0_tab7_and_tab6_crosscheck"]
+    print("  DUNE_TAB6_M90:", {k: (round(v["sig"], 1), round(v["bkg"], 1)) for k, v in dt6.items() if "app" in k})
+    print("  DUNE_TAB6_D0_XCHK:", {k: (round(v["rs"], 1), round(v["ws"], 1), round(v["sig"], 1)) for k, v in dt7.items() if "app" in k})
+    print("  DUNE_TAB7_D0:", {k: (round(v["rs"], 1), round(v["ws"], 1), round(v["bkg"], 1)) for k, v in dt7.items() if "dis" in k})
+    print("  DUNE_1104:", fc["dune_1104_check_d1186pi_improved"])
     for nr in fc["hk_narrow_rescale_sensitivity_d1186pi_improved"]:
         print(f"  NARROW_RESCALE s23={nr['s23_true']:.4f}: HK={nr['HK_10yr']:.2f} C336={nr['COMB_336']:.2f} C624={nr['COMB_624']:.2f}")
 

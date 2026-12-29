@@ -155,6 +155,15 @@ def main() -> None:
         "Visually confirmed HK Tab. 2 & Fig. 2 (PDF p. 9, 0.25-3.0 GeV 1Rmu spectrum), Tab. 4 (PDF p. 13), Fig. 6L (PDF p. 14), and DUNE p. 10 text. Both HK Tab. 4 ([0.48,0.54], [0.47,0.55], [0.46,0.56]) and DUNE (~0.47, ~0.55) blind bands have midpoint 0.510, matching the exact disappearance maximum |U_mu3|^2 = 1/2 => sin^2(theta_23) = 1/(2 c_13^2) = 0.51134 proved in Theorems 1 and 5.",
     )
 
+    # 11. Supporting: DUNE Long-Baseline Sensitivity (arXiv:2006.16043, PDF pp. 20-21, 29 visually inspected)
+    add_check(
+        "A14", "arXiv:2006.16043 Tab. 5-8 & Figs. 10, 11, 20 (PDF pp. 20-21, 29)",
+        "DUNE 7 yr staged (336 kt-MW-yr, Tab. 8 NO, 0.5-10.0 GeV): Tab. 6 (delta=-pi/2) FHC 1409 sig + 362 bkg, RHC 259 sig + 216 bkg (cols sum 213); Tab. 7 (delta=0) FHC 7235 RS + 542 WS + 275 bkg, RHC 2656 RS + 1590 WS + 142 bkg. Fig. 20 (10 yr = 624 kt-MW-yr) 3sigma ~[0.468, 0.548].",
+        "verified_with_caveat",
+        "Visually confirmed Tables 6-8 (p. 21), Figs. 10-11 (p. 20), and Fig. 20 (p. 29). Minor 3-event rounding caveat in Table 6 RHC background: 145+40+22+6 = 213 vs printed total 216 (both delta=0 and delta=-pi/2 columns). Also note Snowmass p. 10 quotes ~[0.47, 0.55] following ~1000 kt-MW-yr text (15 yr staged = 1104 kt-MW-yr in Table 5), not 336 kt-MW-yr.",
+        numeric_diff=3.0,
+    )
+
     # Summary of Dec 2026 NO octant divergence
     dec2026_split = {
         "lower_octant_NO": [

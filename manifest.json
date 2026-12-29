@@ -9,16 +9,16 @@
       "sha256": "76522c743719d580d9dd3dd867120f828ba70b3e4d74872a1f08bb8b09d3f3d4"
     },
     "README.md": {
-      "bytes": 5938,
-      "sha256": "6728f1e5b7c95bf481d71a93f0e966a6630abb99a08c6deb37bdeb2c1d0a1d87"
+      "bytes": 6199,
+      "sha256": "693c40b3b4e04551a959f3cc0255d33f22fa6f2785a620b6d0bd5c38b0d0a314"
     },
     "check_output.txt": {
-      "bytes": 968,
-      "sha256": "213b9b6aa5ca1aae35a601b50824f2ef29d31d41486616db7aac8ec7d22ec2ce"
+      "bytes": 1090,
+      "sha256": "c76744651d9755bacc96788d38945308993cf79d2ee0967a437efe21637bb7a4"
     },
     "cpp/osc3f.cpp": {
-      "bytes": 55780,
-      "sha256": "ba2fef16048bdbbc00531c7c07dfe7afa315221edbbd4a26e79ec92063c32ccb"
+      "bytes": 63550,
+      "sha256": "fe1adaf6fb340d87ba6738e0da54ce98ecf3c40e48b4def7b79de57b3e4e0546"
     },
     "data/bari2026_slices/1d_s13_ALL.json": {
       "bytes": 3911,
@@ -69,12 +69,12 @@
       "sha256": "53f547392d51caa57d804d8523aa7ec9c829ef2d7553fc6ee5a6b1e3307c0914"
     },
     "data/cpp_forecast.json": {
-      "bytes": 51386,
-      "sha256": "e2d1109b157da9b62f0e69307e4d7d7c670a5455c698fb3aa581eb4759c64cfd"
+      "bytes": 53518,
+      "sha256": "9f33a81ba6ec4b85d208417044d603c179f2317651319402f7c7b7e88ed4919a"
     },
     "data/literature_audit.json": {
-      "bytes": 9461,
-      "sha256": "20fa1cc83db19c8ab2ec6aff776dc403b1f806186ebcf051792ca64563ba252b"
+      "bytes": 10312,
+      "sha256": "838b83598fc477859b70b093f7e00c4fe7351a68cc7c341c9c078e36af47afc4"
     },
     "data/results_t1.json": {
       "bytes": 7520,
@@ -93,24 +93,24 @@
       "sha256": "df6f7e903e5077870713a7847b9c0be5407448ecf27daf824f0b6c8a3882b8a6"
     },
     "data/results_t5.json": {
-      "bytes": 20669,
-      "sha256": "72c6af6640ad4f2f1ad5de44a40800e9701c5320bc47296f647636f2f8a9df3c"
+      "bytes": 23353,
+      "sha256": "f6ce051f9768baa90d51bf2b2e6a84df227cfb4073aca7eec8a4d20b3e4bd800"
     },
     "log.md": {
-      "bytes": 7561,
-      "sha256": "b0f221f1e7c69fb236376b52adc38c272aabcf891a63b70ab015f8fa07bc93ea"
+      "bytes": 9780,
+      "sha256": "18a3f4328b56ea4e487ebd20175fd0ed3ab3e3681e59d6d5e3295145752e65f5"
     },
     "proof.md": {
-      "bytes": 19227,
-      "sha256": "65d7581b70a1e976f813c080a8652e076b075a5f83a0ebdafcf78158d71acdf8"
+      "bytes": 21624,
+      "sha256": "d4b1f1dc072b0561121369563d7743ff76f930a0f8efb69ab144e5c72cfee14f"
     },
     "scripts/audit_literature.py": {
-      "bytes": 10912,
-      "sha256": "9524eb3b4b25d478df3f105b0d8dfb6357e6d7e8b75a51480762e7a303529a68"
+      "bytes": 11839,
+      "sha256": "2fb99a7eb9c74d925cfd238881fdf2462a59cf7165604ac5f33faa89c1759f8d"
     },
     "scripts/check_all.py": {
-      "bytes": 20014,
-      "sha256": "6cfc88eec11286de8255bc40d378f830165baaaa080a1872a26b438b88ba20df"
+      "bytes": 22823,
+      "sha256": "6aec3b010cb7b63c4f997b55a7ddf2b9c95f86b03b2e44ac8e1d638524d7ac6f"
     },
     "scripts/common_oct.py": {
       "bytes": 6390,
@@ -133,20 +133,20 @@
       "sha256": "6a0b7573a4c19949d5ddc7cb80fa6c1237dd2daf0c7fbeea03a4c31ddb58e676"
     },
     "scripts/prove_theorem_5.py": {
-      "bytes": 10825,
-      "sha256": "ee22dc0c1c3e0b6d968627bd4fbe571dfa0c76d264b265dd7a4e92ea6fdb35d8"
+      "bytes": 12218,
+      "sha256": "9140f9845580d2c21a50f4ac04de85f5d98de6d6de206d66d599b2a9b9bf0a68"
     },
     "scripts/tamper_test.py": {
-      "bytes": 8468,
-      "sha256": "74f874dd5723cf1feac56238c8f2647774004a42b26f7b77ffbc8d0386c1ba04"
+      "bytes": 9277,
+      "sha256": "cc618f31336978b6e837b9a929261355d2563ea81a61fea1e25b2f4507c3d1ea"
     },
     "sources.md": {
-      "bytes": 6161,
-      "sha256": "b521653f4d25a2b65c100b9906d5208c83d0094d95dc1e9491f41751a5663b0c"
+      "bytes": 6754,
+      "sha256": "bfb457e568ac607fb129f559c3ee0f33d116f4e8b62a4bc3227c0c55aefe61da"
     },
     "summary.json": {
-      "bytes": 507,
-      "sha256": "231ddad706893fcb543883bdd30305eba3f32e79c5e2a126802280c85ef407a8"
+      "bytes": 573,
+      "sha256": "c95d3b5715814f7c92757316ae1b5d3681f19de54a65bc33eada9591d1f7cd6e"
     },
     "trace/events.jsonl": {
       "bytes": 109437,
