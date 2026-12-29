@@ -1,50 +1,63 @@
 {
+  "applicability_scope": {
+    "chernoff_rule": "p_Chernoff(t) = 0.5 * p_Wilks(t) holds ONLY for the one-parameter two-flavor disappearance toy testing the physical boundary H0: y = sin^2(2*theta_23) = 1 constrained to y <= 1.",
+    "does_not_apply_to_appearance_fits": true,
+    "interior_point_explanation": "Does NOT apply to tests of theta_23 = 45 deg (D23 = 0, sin^2(theta_23) = 0.5) that include appearance data (or matter/atmospheric channels breaking the D23 <-> -D23 degeneracy). In those fits, sin^2(theta_23) = 0.5 is an interior point of (0, 1); under regular Wilks asymptotics t ~ chi2_1 (two-sided, p = p_Wilks(t)), so using p_Chernoff = p_Wilks/2 would understate the p-value by about a factor of two (ignoring discrete MO/delta_CP modes).",
+    "three_flavor_disappearance_boundary_arb80": {
+      "hi": "0.51134155570556",
+      "lo": "0.51134155570553",
+      "mid": "0.51134155570555",
+      "rad": "1.62275e-81"
+    },
+    "three_flavor_disappearance_boundary_note": "Even in pure disappearance extended to three flavors (Theorem 1), the leading effective amplitude 4|U_mu3|^2(1 - |U_mu3|^2) reaches its boundary 1 at |U_mu3|^2 = 1/2, i.e. sin^2(theta_23) = 1/(2*c13^2) = 0.51134156 (for s13^2 = 0.02218), rather than 0.5000.",
+    "three_flavor_disappearance_boundary_s23sq": 0.5113415557055491
+  },
   "boundary_table": [
     {
       "delta_chi2": 1.0,
-      "note": "Exact boundary null H0: sin^2(2*theta_23)=1 (physical constraint <= 1).",
+      "note": "One-parameter two-flavor disappearance toy ONLY: boundary null H0: y=sin^2(2*theta_23)=1 (physical constraint y<=1). Does NOT apply to theta_23=45 deg tests with appearance data (sin^2 theta_23=0.5 is an interior point; halving understates p by ~2x), and in 3-flavor disappearance the boundary shifts to 1/(2*c13^2) ~ 0.51134 (Theorem 1).",
       "p_chernoff_half_chi2_1": 0.15865525393145705,
       "p_naive_wilks_chi2_1": 0.3173105078629141,
       "ratio_wilks_over_chernoff": 2.0
     },
     {
       "delta_chi2": 2.70554345,
-      "note": "Exact boundary null H0: sin^2(2*theta_23)=1 (physical constraint <= 1).",
+      "note": "One-parameter two-flavor disappearance toy ONLY: boundary null H0: y=sin^2(2*theta_23)=1 (physical constraint y<=1). Does NOT apply to theta_23=45 deg tests with appearance data (sin^2 theta_23=0.5 is an interior point; halving understates p by ~2x), and in 3-flavor disappearance the boundary shifts to 1/(2*c13^2) ~ 0.51134 (Theorem 1).",
       "p_chernoff_half_chi2_1": 0.05000000012839538,
       "p_naive_wilks_chi2_1": 0.10000000025679076,
       "ratio_wilks_over_chernoff": 2.0
     },
     {
       "delta_chi2": 4.0,
-      "note": "Exact boundary null H0: sin^2(2*theta_23)=1 (physical constraint <= 1).",
+      "note": "One-parameter two-flavor disappearance toy ONLY: boundary null H0: y=sin^2(2*theta_23)=1 (physical constraint y<=1). Does NOT apply to theta_23=45 deg tests with appearance data (sin^2 theta_23=0.5 is an interior point; halving understates p by ~2x), and in 3-flavor disappearance the boundary shifts to 1/(2*c13^2) ~ 0.51134 (Theorem 1).",
       "p_chernoff_half_chi2_1": 0.02275013194817921,
       "p_naive_wilks_chi2_1": 0.04550026389635842,
       "ratio_wilks_over_chernoff": 2.0
     },
     {
       "delta_chi2": 6.6348966,
-      "note": "Exact boundary null H0: sin^2(2*theta_23)=1 (physical constraint <= 1).",
+      "note": "One-parameter two-flavor disappearance toy ONLY: boundary null H0: y=sin^2(2*theta_23)=1 (physical constraint y<=1). Does NOT apply to theta_23=45 deg tests with appearance data (sin^2 theta_23=0.5 is an interior point; halving understates p by ~2x), and in 3-flavor disappearance the boundary shifts to 1/(2*c13^2) ~ 0.51134 (Theorem 1).",
       "p_chernoff_half_chi2_1": 0.005000000002866359,
       "p_naive_wilks_chi2_1": 0.010000000005732718,
       "ratio_wilks_over_chernoff": 2.0
     },
     {
       "delta_chi2": 9.0,
-      "note": "Exact boundary null H0: sin^2(2*theta_23)=1 (physical constraint <= 1).",
+      "note": "One-parameter two-flavor disappearance toy ONLY: boundary null H0: y=sin^2(2*theta_23)=1 (physical constraint y<=1). Does NOT apply to theta_23=45 deg tests with appearance data (sin^2 theta_23=0.5 is an interior point; halving understates p by ~2x), and in 3-flavor disappearance the boundary shifts to 1/(2*c13^2) ~ 0.51134 (Theorem 1).",
       "p_chernoff_half_chi2_1": 0.0013498980316300946,
       "p_naive_wilks_chi2_1": 0.002699796063260189,
       "ratio_wilks_over_chernoff": 2.0
     },
     {
       "delta_chi2": 16.0,
-      "note": "Exact boundary null H0: sin^2(2*theta_23)=1 (physical constraint <= 1).",
+      "note": "One-parameter two-flavor disappearance toy ONLY: boundary null H0: y=sin^2(2*theta_23)=1 (physical constraint y<=1). Does NOT apply to theta_23=45 deg tests with appearance data (sin^2 theta_23=0.5 is an interior point; halving understates p by ~2x), and in 3-flavor disappearance the boundary shifts to 1/(2*c13^2) ~ 0.51134 (Theorem 1).",
       "p_chernoff_half_chi2_1": 3.1671241833119924e-05,
       "p_naive_wilks_chi2_1": 6.334248366623985e-05,
       "ratio_wilks_over_chernoff": 2.0
     },
     {
       "delta_chi2": 25.0,
-      "note": "Exact boundary null H0: sin^2(2*theta_23)=1 (physical constraint <= 1).",
+      "note": "One-parameter two-flavor disappearance toy ONLY: boundary null H0: y=sin^2(2*theta_23)=1 (physical constraint y<=1). Does NOT apply to theta_23=45 deg tests with appearance data (sin^2 theta_23=0.5 is an interior point; halving understates p by ~2x), and in 3-flavor disappearance the boundary shifts to 1/(2*c13^2) ~ 0.51134 (Theorem 1).",
       "p_chernoff_half_chi2_1": 2.866515718791939e-07,
       "p_naive_wilks_chi2_1": 5.733031437583878e-07,
       "ratio_wilks_over_chernoff": 2.0
@@ -101,6 +114,10 @@
     "chernoff_frac_zero": 0.501215,
     "data_selected_octant_emp_p_t4": 0.045175,
     "data_selected_octant_emp_p_t9": 0.00271,
+    "interior_emp_p_t4": 0.045125,
+    "interior_emp_p_t9": 0.002465,
+    "interior_frac_zero": 0.0,
+    "interior_over_chernoff_ratio_t4": 1.9835049793463526,
     "n_samples": 200000,
     "prespecified_uo_emp_p_t4": 0.02297,
     "prespecified_uo_emp_p_t9": 0.00147,
@@ -3287,5 +3304,5 @@
     }
   ],
   "theorem": "T2",
-  "title": "Boundary-regularized Chernoff test, two-octant calibration, and 80-dps Arb conversions of published atmospheric-mixing intervals"
+  "title": "One-parameter two-flavor disappearance Chernoff toy calibration, appearance interior-point restriction, two-octant calibration, and 80-dps Arb conversions of published atmospheric-mixing intervals"
 }

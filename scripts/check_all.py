@@ -134,8 +134,17 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
     if t1["numerical_crosscheck"]["earth_3layer_err_cpp_vs_80dps_mp"] >= 1e-14:
         raise ValueError("T1 earth_3layer_err too large")
 
-    # 3. Verify Theorem 2 (live Arb outward-rounded containment!)
+    # 3. Verify Theorem 2 (live Arb outward-rounded containment + appearance interior-point restriction!)
     t2 = json.loads((data / "results_t2.json").read_text(encoding="utf-8"))
+    scope = t2.get("applicability_scope", {})
+    if scope.get("does_not_apply_to_appearance_fits") is not True:
+        raise ValueError("T2 missing does_not_apply_to_appearance_fits=True restriction")
+    if "one-parameter two-flavor disappearance toy" not in scope.get("chernoff_rule", "").lower():
+        raise ValueError("T2 Chernoff rule missing one-parameter disappearance toy restriction")
+    if "interior point" not in scope.get("interior_point_explanation", "").lower():
+        raise ValueError("T2 missing interior-point explanation for appearance fits")
+    s23_b_exact = arb(1) / (arb(2) * (arb(1) - co.str_to_arb("0.02218")))
+    check_arb_interval("T2.three_flavor_disappearance_boundary", s23_b_exact, scope["three_flavor_disappearance_boundary_arb80"])
     for row in t2["boundary_table"]:
         ta = arb(row["delta_chi2"])
         pw = (ta / 2).sqrt().erfc()
@@ -146,11 +155,19 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
             raise ValueError("T2 Chernoff p mismatch")
         if abs(row["ratio_wilks_over_chernoff"] - 2.0) > 1e-12:
             raise ValueError("T2 Wilks/Chernoff ratio != 2")
+        if "one-parameter two-flavor disappearance toy" not in row["note"].lower():
+            raise ValueError("T2 boundary_table note missing toy restriction")
     mc = t2["mc_validation"]
     if not (0.49 <= mc["chernoff_frac_zero"] <= 0.51):
         raise ValueError("T2 Chernoff frac_zero out of tolerance")
     if abs(mc["chernoff_emp_p_t4"] - mc["chernoff_exact_p_t4"]) > 0.003:
         raise ValueError("T2 Chernoff MC mismatch at t=4")
+    if mc["interior_frac_zero"] != 0.0:
+        raise ValueError("T2 interior-point null must have frac_zero == 0.0")
+    if abs(mc["interior_emp_p_t4"] - mc["wilks_p_t4"]) > 0.003:
+        raise ValueError("T2 interior-point MC mismatch vs Wilks chi2_1 at t=4")
+    if mc["interior_emp_p_t4"] <= 1.7 * mc["chernoff_exact_p_t4"]:
+        raise ValueError("T2 interior-point MC must exceed halved Chernoff p by ~2x")
     if t2["exact_rational_ratios"]["bari_2026a_ALL_NO_tan2"] != "1227/1273":
         raise ValueError("T2 Bari NO rational tan2 mismatch")
     if t2["exact_rational_ratios"]["bari_2026a_ALL_IO_tan2"] != "2723/2277":
@@ -270,6 +287,18 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
         raise ValueError("T5 single-bin Poisson deviance skewness violated (expected UO-true > LO-true)")
     s23_ctr_exact = arb(1) / (arb(2) * (arb(1) - co.str_to_arb("0.02218")))
     check_arb_interval("T5.disappearance_center_s23sq", s23_ctr_exact, t5["disappearance_center_s23sq_arb80"])
+    # Verify HK Table 2 calibration at exact arXiv:2505.15019 Tab. 1 parameters (survival oscillation included!)
+    hkt1 = t5["calibration_events_hk_tab1"]
+    if abs(hkt1["HK_FHC_dis"]["total"] - 8845.1) > 10.0:
+        raise ValueError(f"T5 HK_FHC_dis Tab. 2 calibration mismatch: {hkt1['HK_FHC_dis']['total']} vs 8845.1")
+    if abs(hkt1["HK_RHC_dis"]["total"] - 12027.2) > 10.0:
+        raise ValueError(f"T5 HK_RHC_dis Tab. 2 calibration mismatch: {hkt1['HK_RHC_dis']['total']} vs 12027.2")
+    if abs(hkt1["HK_FHC_app"]["total"] - 2785.3) > 20.0:
+        raise ValueError(f"T5 HK_FHC_app Tab. 2 calibration mismatch: {hkt1['HK_FHC_app']['total']} vs 2785.3")
+    if abs(hkt1["HK_RHC_app"]["total"] - 1542.7) > 20.0:
+        raise ValueError(f"T5 HK_RHC_app Tab. 2 calibration mismatch: {hkt1['HK_RHC_app']['total']} vs 1542.7")
+    if len(t5["hk_narrow_rescale_sensitivity_d1186pi_improved"]) != 2:
+        raise ValueError("T5 missing narrow-rescale sensitivity check")
     # Also ensure cpp_forecast scan has nonzero rows and valid MO flags
     if len(cpp_fc["scan_bari_d1186pi"]) != 48:
         raise ValueError(f"Expected 48 forecast rows, got {len(cpp_fc['scan_bari_d1186pi'])}")
@@ -299,11 +328,13 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
         "t1_benchmarks": len(cpp_bench["benchmarks"]),
         "t1_live_mp80_max_err": float(f"{max_live_err:.3e}"),
         "t2_arb_conversions_checked": n_arb_checked,
+        "t2_interior_point_mc_ok": True,
         "t3_clone_scans": len(t3["clone_scans"]),
         "t3_solutions_found_total": total_sols_found,
         "t4_datasets_verified": 3,
         "t4_all_offset_io_minus_no": t4["profiles_1d"]["ALL"]["offset_io_minus_no"],
         "t5_forecast_rows": len(cpp_fc["scan_bari_d1186pi"]),
+        "t5_hk_tab2_dis_calibrated": True,
         "t5_mp80_asym_hi_gt_lo": bool(d_hi > d_lo),
         "audit_checks": aud["n_checks"],
         "audit_discrepancies_flagged": aud["n_discrepancies_flagged"],

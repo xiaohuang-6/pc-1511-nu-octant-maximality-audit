@@ -47,7 +47,20 @@ def convert_s23_arb(s23_str: str) -> dict:
 
 def chernoff_and_octant_calibration() -> dict:
     co.set_precision(80)
-    # 1. Exact analytical Chernoff half-chi2_1 vs naive Wilks chi2_1 for boundary H0: y = sin^2(2*theta_23) = 1
+    # 1. Exact analytical Chernoff half-chi2_1 vs naive Wilks chi2_1 ONLY for the
+    #    one-parameter two-flavor disappearance toy with boundary H0: y = sin^2(2*theta_23) = 1 (y <= 1).
+    #    It does NOT apply to tests of theta_23 = 45 deg that include appearance data, where
+    #    sin^2(theta_23) = 0.5 is an interior point and halving understates p by ~2x.
+    #    In three-flavor disappearance (Theorem 1), the boundary also shifts to 1/(2*c13^2) ~ 0.51134.
+    s13_bari = co.str_to_arb("0.02218")
+    s23_dis_boundary_arb = arb(1) / (arb(2) * (arb(1) - s13_bari))
+    s23_dis_boundary = float(s23_dis_boundary_arb.mid())
+    toy_note = (
+        "One-parameter two-flavor disappearance toy ONLY: boundary null H0: y=sin^2(2*theta_23)=1 "
+        "(physical constraint y<=1). Does NOT apply to theta_23=45 deg tests with appearance data "
+        "(sin^2 theta_23=0.5 is an interior point; halving understates p by ~2x), and in 3-flavor "
+        "disappearance the boundary shifts to 1/(2*c13^2) ~ 0.51134 (Theorem 1)."
+    )
     thresholds = [1.0, 2.70554345, 4.0, 6.63489660, 9.0, 16.0, 25.0]
     boundary_rows = []
     for t in thresholds:
@@ -59,10 +72,11 @@ def chernoff_and_octant_calibration() -> dict:
             "p_naive_wilks_chi2_1": float(p_wilks.mid()),
             "p_chernoff_half_chi2_1": float(p_chernoff.mid()),
             "ratio_wilks_over_chernoff": float((p_wilks / p_chernoff).mid()),
-            "note": "Exact boundary null H0: sin^2(2*theta_23)=1 (physical constraint <= 1).",
+            "note": toy_note,
         })
 
-    # 2. Deterministic seeded MC verifying Chernoff boundary statistic for y_hat ~ N(1, sigma_y^2), constrained y <= 1
+    # 2. Deterministic seeded MC verifying:
+    #    (a) Chernoff boundary statistic for the 1-param 2-flavor disappearance toy y_hat ~ N(1, sigma_y^2), y <= 1
     rng = np.random.default_rng(15112026)
     n_mc = 200000
     z = rng.standard_normal(n_mc)
@@ -87,6 +101,16 @@ def chernoff_and_octant_calibration() -> dict:
     q_won_oct = z_oct * z_oct
     # Fixed-alternative test (pre-specified H0: D <= 0, reject iff D_hat > 0 and z^2 >= t): half-chi2_1!
     q_prespec_uo = np.where(z_oct > 0.0, z_oct * z_oct, 0.0)
+
+    #    (b) Interior-point null H0: D23 = 0 (theta_23 = 45 deg) when appearance data breaks the
+    #        reflection degeneracy linearly in D23: D_hat ~ N(0, sigma_D^2) on interior (-0.5, 0.5).
+    #        Drawn after z_oct to preserve exact prior seeded draws for q_won_oct / q_prespec_uo.
+    #        Here t = z^2 ~ chi2_1 (two-sided), NOT half-chi2_1; halving understates p by ~2x.
+    z_int = rng.standard_normal(n_mc)
+    t_interior = z_int * z_int
+    interior_frac_zero = float(np.mean(t_interior == 0.0))
+    interior_emp_p_t4 = float(np.mean(t_interior >= 4.0))
+    interior_emp_p_t9 = float(np.mean(t_interior >= 9.0))
 
     # 4. Bimodal disappearance-only + weak appearance pull: V(D) = (D^2 - D0^2)^2 / s_d^4 + linear pull -2*beta*D
     # Compute exact extrema for Bari-like D0 = 0.055, showing why small |D0| yields non-quadratic chi2
@@ -142,7 +166,25 @@ def chernoff_and_octant_calibration() -> dict:
 
     return {
         "theorem": "T2",
-        "title": "Boundary-regularized Chernoff test, two-octant calibration, and 80-dps Arb conversions of published atmospheric-mixing intervals",
+        "title": "One-parameter two-flavor disappearance Chernoff toy calibration, appearance interior-point restriction, two-octant calibration, and 80-dps Arb conversions of published atmospheric-mixing intervals",
+        "applicability_scope": {
+            "chernoff_rule": "p_Chernoff(t) = 0.5 * p_Wilks(t) holds ONLY for the one-parameter two-flavor disappearance toy testing the physical boundary H0: y = sin^2(2*theta_23) = 1 constrained to y <= 1.",
+            "does_not_apply_to_appearance_fits": True,
+            "interior_point_explanation": (
+                "Does NOT apply to tests of theta_23 = 45 deg (D23 = 0, sin^2(theta_23) = 0.5) that include "
+                "appearance data (or matter/atmospheric channels breaking the D23 <-> -D23 degeneracy). "
+                "In those fits, sin^2(theta_23) = 0.5 is an interior point of (0, 1); under regular Wilks "
+                "asymptotics t ~ chi2_1 (two-sided, p = p_Wilks(t)), so using p_Chernoff = p_Wilks/2 "
+                "would understate the p-value by about a factor of two (ignoring discrete MO/delta_CP modes)."
+            ),
+            "three_flavor_disappearance_boundary_s23sq": s23_dis_boundary,
+            "three_flavor_disappearance_boundary_arb80": co.arb_bounds(s23_dis_boundary_arb, 14),
+            "three_flavor_disappearance_boundary_note": (
+                "Even in pure disappearance extended to three flavors (Theorem 1), the leading effective "
+                "amplitude 4|U_mu3|^2(1 - |U_mu3|^2) reaches its boundary 1 at |U_mu3|^2 = 1/2, i.e. "
+                "sin^2(theta_23) = 1/(2*c13^2) = 0.51134156 (for s13^2 = 0.02218), rather than 0.5000."
+            ),
+        },
         "boundary_table": boundary_rows,
         "mc_validation": {
             "seed": 15112026,
@@ -154,6 +196,10 @@ def chernoff_and_octant_calibration() -> dict:
             "chernoff_emp_p_t9": emp_p_t9,
             "chernoff_exact_p_t9": exact_chernoff_t9,
             "wilks_p_t9": wilks_t9,
+            "interior_frac_zero": interior_frac_zero,
+            "interior_emp_p_t4": interior_emp_p_t4,
+            "interior_emp_p_t9": interior_emp_p_t9,
+            "interior_over_chernoff_ratio_t4": interior_emp_p_t4 / exact_chernoff_t4,
             "data_selected_octant_emp_p_t4": float(np.mean(q_won_oct >= 4.0)),
             "prespecified_uo_emp_p_t4": float(np.mean(q_prespec_uo >= 4.0)),
             "data_selected_octant_emp_p_t9": float(np.mean(q_won_oct >= 9.0)),
@@ -183,7 +229,8 @@ def main() -> None:
     print(
         f"T2 DONE: n_mc={mc['n_samples']} frac0={mc['chernoff_frac_zero']:.4f} "
         f"p_ch(4)={mc['chernoff_emp_p_t4']:.5f} vs exact {mc['chernoff_exact_p_t4']:.5f} "
-        f"(wilks {mc['wilks_p_t4']:.5f}); entries={len(out['published_conversions_arb80'])}"
+        f"(wilks {mc['wilks_p_t4']:.5f}, interior_emp {mc['interior_emp_p_t4']:.5f}); "
+        f"entries={len(out['published_conversions_arb80'])}"
     )
 
 

@@ -147,12 +147,12 @@ def main() -> None:
         "Directly illustrates reactor theta_13 prior role proved in Theorem 3! Removing the reactor constraint flips the Bayes-factor octant preference.",
     )
 
-    # 10. Supporting: Hyper-K (arXiv:2505.15019 Tab. 4, visually verified p. 13) & DUNE Snowmass (arXiv:2203.06100 p. 10)
+    # 10. Supporting: Hyper-K (arXiv:2505.15019 Tab. 2, Tab. 4, Fig. 2 & Fig. 6L visually verified) & DUNE Snowmass (arXiv:2203.06100 p. 10)
     add_check(
-        "A13", "arXiv:2505.15019 Tab. 4 (visually inspected p. 13) & arXiv:2203.06100 p. 10",
-        "HK 10 yr (27e21 POT, 1:3): 3sigma [0,0.48]U[0.54,1] (stat), [0,0.47]U[0.55,1] (improved 2.7%), [0,0.46]U[0.56,1] (T2K 4.9%). DUNE: ~<0.47 and ~>0.55.",
+        "A13", "arXiv:2505.15019 Tab. 2/4 & Fig. 2/6L (PDF pp. 9, 13-14) & arXiv:2203.06100 p. 10",
+        "HK 10 yr (27e21 POT, 1:3): Tab. 2 (with survival osc) FHC 1Rmu=8845.1, RHC 1Rmu=12027.2, FHC 1Re=2785.3, RHC 1Re=1542.7; Tab. 4 3sigma [0,0.48]U[0.54,1] (stat), [0,0.47]U[0.55,1] (improved 2.7%), [0,0.46]U[0.56,1] (T2K 4.9%). DUNE: ~<0.47 and ~>0.55.",
         "verified",
-        "Visually confirmed HK Tab. 4 PDF page 13 and DUNE p. 10 text. Both HK Tab. 4 ([0.48,0.54], [0.47,0.55], [0.46,0.56]) and DUNE (~0.47, ~0.55) blind bands have midpoint 0.510, matching the exact disappearance maximum |U_mu3|^2 = 1/2 => sin^2(theta_23) = 1/(2 c_13^2) = 0.51134 proved in Theorems 1 and 5.",
+        "Visually confirmed HK Tab. 2 & Fig. 2 (PDF p. 9, 0.25-3.0 GeV 1Rmu spectrum), Tab. 4 (PDF p. 13), Fig. 6L (PDF p. 14), and DUNE p. 10 text. Both HK Tab. 4 ([0.48,0.54], [0.47,0.55], [0.46,0.56]) and DUNE (~0.47, ~0.55) blind bands have midpoint 0.510, matching the exact disappearance maximum |U_mu3|^2 = 1/2 => sin^2(theta_23) = 1/(2 c_13^2) = 0.51134 proved in Theorems 1 and 5.",
     )
 
     # Summary of Dec 2026 NO octant divergence

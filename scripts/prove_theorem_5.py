@@ -173,7 +173,9 @@ def main() -> None:
         "theorem": "T5",
         "title": "Combined DUNE + Hyper-Kamiokande Asimov octant-sensitivity forecast under stated systematics (both octants and both MOs profiled)",
         "model_assumptions": fc["model_assumptions"],
+        "calibration_events_hk_tab1": fc["calibration_events_hk_tab1"],
         "calibration_events_s23_0528_d150pi": fc["calibration_events_s23_0528_d150pi"],
+        "hk_narrow_rescale_sensitivity_d1186pi_improved": fc["hk_narrow_rescale_sensitivity_d1186pi_improved"],
         "fast_double_vs_long_double_max_err": fc["fast_double_vs_long_double_max_err"],
         "disappearance_center_s23sq_arb80": co.arb_bounds(s23_dis_center_arb, 14),
         "disappearance_center_s23sq": s23_dis_center,
@@ -201,6 +203,9 @@ def main() -> None:
         print(f"  {tier:12s} COMB336(dchi2=9): LO<={th['asimov_dchi2_9_LO_max_s23']} UO>={th['asimov_dchi2_9_UO_min_s23']} | COMB624: LO<={th6['asimov_dchi2_9_LO_max_s23']} UO>={th6['asimov_dchi2_9_UO_min_s23']}")
     for b in dec2026_benchmarks:
         print(f"  {b['label']:18s} s23={b['s23_true']:.4f}: HK={b['HK_10yr_dchi2']:.2f} DU336={b['DUNE_336_dchi2']:.2f} C336={b['COMB_336_dchi2']:.2f} (syn={b['COMB_336_synergy']:+.2f}) C624={b['COMB_624_dchi2']:.2f}")
+    print("  HK_TAB1_CAL:", {k: round(v["total"], 1) for k, v in fc["calibration_events_hk_tab1"].items()})
+    for nr in fc["hk_narrow_rescale_sensitivity_d1186pi_improved"]:
+        print(f"  NARROW_RESCALE s23={nr['s23_true']:.4f}: HK={nr['HK_10yr']:.2f} C336={nr['COMB_336']:.2f} C624={nr['COMB_624']:.2f}")
 
 
 if __name__ == "__main__":

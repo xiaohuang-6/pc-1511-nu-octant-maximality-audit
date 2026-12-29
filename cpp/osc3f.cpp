@@ -496,44 +496,77 @@ struct ChannelSpec {
 };
 
 // Build Hyper-K 10 yr (27e21 POT, 1:3 FHC:RHC, 187 kt fiducial, 295 km off-axis).
-// Unoscillated event yields calibrated to arXiv:2505.15019 Table 2:
-//   FHC (6.75e21 POT): 1-ring mu-like = ~12027.2 unosc (4255.9+7759.9+... -> ~12016 sig),
-//                      1-ring e-like  = ~3800-4200 oscillated peak region -> ~2100 app at s23=0.528, bkg ~850.
-//   RHC (20.25e21 POT): 1-ring mu-like = ~14000 unosc (approx 1.15x FHC due to 3x POT * ~0.39 xsec),
-//                       1-ring e-like = ~1200-1400 app, bkg ~1350.
-std::vector<ChannelSpec> build_hk(double years_frac = 1.0) {
+// Calibrated to visually inspected arXiv:2505.15019 Table 2 (PDF p. 9, at Tab. 1 params:
+// s12^2=0.307, dm21=7.53e-5, s23^2=0.528, dm32=2.509e-3 [dm31=2.5843e-3], s13^2=0.0218,
+// delta=-1.601 rad, NO), WITH survival oscillations INCLUDED:
+//   FHC (6.75e21 POT): 1Re (0De+1De) = 2274.7 app sig (2007.5+11.7+255.3+0.2) + 510.6 bkg = 2785.3 total;
+//                      1Rmu = 8355.4 RS nu_mu + 478.0 WS nubar_mu + 11.7 other = 8845.1 total.
+//   RHC (20.25e21 POT): 1Re (0De) = 793.2 RS nubar_mu->nubar_e + 229.2 WS nu_mu->nu_e + 520.3 bkg = 1542.7 total;
+//                       1Rmu = 7759.9 RS nubar_mu + 4255.9 WS nu_mu + 11.3 other = 12027.2 (col sum 12027.1).
+// Note: 1Rmu uses 28 bins across 0.25-2.95 GeV matching Fig. 2 (PDF p. 9) so the unoscillated
+// right-sign yields (~23.9k FHC, ~25.1k RHC) are physically realistic rather than piled into 0.6 GeV.
+// Wrong-sign and minor non-RS components (489.7 FHC 1Rmu, 4267.2 RHC 1Rmu, 749.5 RHC 1Re) are
+// placed in each channel's bkg template rather than separately oscillated (disclosed limitation).
+std::vector<ChannelSpec> build_hk(double years_frac = 1.0, bool narrow_dis_sensitivity = false) {
     std::vector<ChannelSpec> chs;
     std::vector<double> E;
-    for (int i = 0; i < 16; ++i) E.push_back(0.25 + 0.06 * i);  // 0.25 to 1.15 GeV
+    for (int i = 0; i < 16; ++i) E.push_back(0.25 + 0.06 * i);  // 0.25 to 1.15 GeV (1Re)
 
-    auto make_flux = [&](double E0, double sig_lo, double sig_hi, double total) {
-        std::vector<double> v(E.size(), 0.0);
+    std::vector<double> Edis;
+    for (int i = 0; i < 28; ++i) Edis.push_back(0.25 + 0.10 * i);  // 0.25 to 2.95 GeV (1Rmu, Fig. 2)
+
+    auto make_flux = [&](const std::vector<double>& Eg, double E0, double sig_lo, double sig_hi, double total) {
+        std::vector<double> v(Eg.size(), 0.0);
         double s = 0.0;
-        for (size_t i = 0; i < E.size(); ++i) {
-            double sg = (E[i] < E0) ? sig_lo : sig_hi;
-            v[i] = std::exp(-0.5 * std::pow((E[i] - E0) / sg, 2.0));
+        for (size_t i = 0; i < Eg.size(); ++i) {
+            double sg = (Eg[i] < E0) ? sig_lo : sig_hi;
+            v[i] = std::exp(-0.5 * std::pow((Eg[i] - E0) / sg, 2.0));
             s += v[i];
         }
         for (auto& x : v) x *= total / s;
         return v;
     };
 
-    // FHC (1/4 of 10 yr = 6.75e21 POT)
-    auto hk_fhc_unosc = make_flux(0.60, 0.14, 0.22, 12015.8 * years_frac);
-    auto hk_fhc_app_u = make_flux(0.60, 0.14, 0.22, 40500.0 * years_frac);  // * ~0.05 -> ~2025 sig
-    auto hk_fhc_app_b = make_flux(0.65, 0.20, 0.30, 860.0 * years_frac);
-    auto hk_fhc_dis_b = make_flux(0.70, 0.22, 0.32, 320.0 * years_frac);
+    auto make_dis_flux = [&](double E0, double sig_lo, double sig_hi, double tail_amp, double tail_scale, double total) {
+        std::vector<double> v(Edis.size(), 0.0);
+        double s = 0.0;
+        for (size_t i = 0; i < Edis.size(); ++i) {
+            double sg = (Edis[i] < E0) ? sig_lo : sig_hi;
+            double peak = std::exp(-0.5 * std::pow((Edis[i] - E0) / sg, 2.0));
+            double tail = (Edis[i] > 0.35) ? tail_amp * std::pow(Edis[i] / 0.8, 0.7) * std::exp(-(Edis[i] - 0.35) / tail_scale) : 0.0;
+            v[i] = peak + tail;
+            s += v[i];
+        }
+        for (auto& x : v) x *= total / s;
+        return v;
+    };
 
-    // RHC (3/4 of 10 yr = 20.25e21 POT)
-    auto hk_rhc_unosc = make_flux(0.60, 0.14, 0.22, 13800.0 * years_frac);
-    auto hk_rhc_app_u = make_flux(0.60, 0.14, 0.22, 24500.0 * years_frac);  // * ~0.04 -> ~980 sig
-    auto hk_rhc_app_b = make_flux(0.66, 0.20, 0.32, 1320.0 * years_frac);
-    auto hk_rhc_dis_b = make_flux(0.72, 0.22, 0.32, 480.0 * years_frac);
+    // FHC (1/4 of 10 yr = 6.75e21 POT) & RHC (3/4 of 10 yr = 20.25e21 POT) 1Re appearance
+    auto hk_fhc_app_u = make_flux(E, 0.60, 0.14, 0.22, 43136.0 * years_frac);
+    auto hk_fhc_app_b = make_flux(E, 0.65, 0.20, 0.30, 510.6 * years_frac);
+    auto hk_rhc_app_u = make_flux(E, 0.60, 0.14, 0.22, 30433.0 * years_frac);
+    auto hk_rhc_app_b = make_flux(E, 0.66, 0.20, 0.32, 749.5 * years_frac);
 
     chs.push_back({"HK_FHC_app", true,  false, 295.0, 2.6, 0.5, E, hk_fhc_app_u, hk_fhc_app_b, 0, 1, +0.5, 2, 3});
     chs.push_back({"HK_RHC_app", true,  true,  295.0, 2.6, 0.5, E, hk_rhc_app_u, hk_rhc_app_b, 0, 1, -0.5, 2, 3});
-    chs.push_back({"HK_FHC_dis", false, false, 295.0, 2.6, 0.5, E, hk_fhc_unosc, hk_fhc_dis_b, 4, -1, 0.0, 5, 3});
-    chs.push_back({"HK_RHC_dis", false, true,  295.0, 2.6, 0.5, E, hk_rhc_unosc, hk_rhc_dis_b, 4, -1, 0.0, 5, 3});
+
+    if (narrow_dis_sensitivity) {
+        // Sensitivity check only: narrow 0.25-1.15 GeV template rescaled to Table 2 oscillated totals
+        // (8845.1 FHC, 12027.2 RHC; requires unphysically high 54464.8 / 73673.9 unoscillated yields).
+        auto hk_fhc_unosc_n = make_flux(E, 0.60, 0.14, 0.22, 54464.8 * years_frac);
+        auto hk_fhc_dis_b_n = make_flux(E, 0.70, 0.22, 0.32, 320.0 * years_frac);
+        auto hk_rhc_unosc_n = make_flux(E, 0.60, 0.14, 0.22, 73673.9 * years_frac);
+        auto hk_rhc_dis_b_n = make_flux(E, 0.72, 0.22, 0.32, 480.0 * years_frac);
+        chs.push_back({"HK_FHC_dis", false, false, 295.0, 2.6, 0.5, E, hk_fhc_unosc_n, hk_fhc_dis_b_n, 4, -1, 0.0, 5, 3});
+        chs.push_back({"HK_RHC_dis", false, true,  295.0, 2.6, 0.5, E, hk_rhc_unosc_n, hk_rhc_dis_b_n, 4, -1, 0.0, 5, 3});
+    } else {
+        auto hk_fhc_unosc = make_dis_flux(0.60, 0.16, 0.26, 0.70, 0.85, 23898.3 * years_frac);
+        auto hk_fhc_dis_b = make_dis_flux(0.95, 0.30, 0.70, 0.40, 0.90, 489.7 * years_frac);
+        auto hk_rhc_unosc = make_dis_flux(0.60, 0.16, 0.26, 0.55, 0.75, 25137.4 * years_frac);
+        auto hk_rhc_dis_b = make_dis_flux(1.00, 0.35, 0.75, 0.50, 0.95, 4267.2 * years_frac);
+        chs.push_back({"HK_FHC_dis", false, false, 295.0, 2.6, 0.5, Edis, hk_fhc_unosc, hk_fhc_dis_b, 4, -1, 0.0, 5, 3});
+        chs.push_back({"HK_RHC_dis", false, true,  295.0, 2.6, 0.5, Edis, hk_rhc_unosc, hk_rhc_dis_b, 4, -1, 0.0, 5, 3});
+    }
     return chs;
 }
 
@@ -964,8 +997,9 @@ void run_forecast() {
         return obs;
     };
 
-    // Calibration event totals at benchmark (s23^2 = 0.528, delta = 1.5*pi)
+    // Calibration event totals at benchmark (s23^2 = 0.528, delta = 1.5*pi) and exact HK Tab. 1 params
     FastParams pcal{s12sq_0, s13sq_0, 0.528, 1.5 * static_cast<double>(PI), dm21_0, dm31_0};
+    FastParams phkt1{0.307, 0.0218, 0.528, -1.601, 7.53e-5, 2.509e-3 + 7.53e-5};
     auto sum_vec = [](const std::vector<double>& v) {
         double s = 0.0;
         for (double x : v) s += x;
@@ -980,10 +1014,20 @@ void run_forecast() {
               << "    \"dm21_true_eV2\": " << dm21_0 << ", \"dm31_true_NO_eV2\": " << dm31_0 << ",\n"
               << "    \"s13_sigma_bari2026\": " << s13_sig_bari << ",\n"
               << "    \"hk_10yr_pot\": 2.7e22, \"hk_fhc_rhc_ratio\": \"1:3\", \"hk_L_km\": 295.0, \"hk_rho_gcm3\": 2.6,\n"
+              << "    \"hk_dis_E_range_GeV\": [0.25, 2.95], \"hk_dis_bins\": 28,\n"
+              << "    \"hk_dis_unosc_RS_FHC\": 23898.3, \"hk_dis_unosc_RS_RHC\": 25137.4,\n"
               << "    \"dune_phase1_kt_mw_yr\": 168.0, \"dune_nominal_kt_mw_yr\": 336.0, \"dune_phase2_kt_mw_yr\": 624.0,\n"
               << "    \"dune_fhc_rhc_ratio\": \"1:1\", \"dune_L_km\": 1300.0, \"dune_rho_gcm3\": 2.848,\n"
-              << "    \"note\": \"Asimov binned-Poisson effective model; minimizes over wrong octant, both MOs, delta_CP, sin2_th13, dm31, and stated Gaussian nuisance pulls.\"\n"
+              << "    \"note\": \"Asimov binned-Poisson effective model; HK 1Rmu spans 0.25-2.95 GeV (28 bins, matching arXiv:2505.15019 Fig. 2) calibrated to Table 2 oscillated yields (8845.1 FHC, 12027.1 col-sum RHC); wrong-sign and minor non-RS components sit in bkg templates (not separately oscillated). Minimizes over wrong octant, both MOs, delta_CP, sin2_th13, dm31, and stated Gaussian nuisance pulls.\"\n"
               << "  },\n";
+    std::cout << "  \"calibration_events_hk_tab1\": {\n";
+    for (size_t i = 0; i < hk10.size(); ++i) {
+        double tot = sum_vec(predict_channel(hk10[i], phkt1, z0));
+        double btot = sum_vec(hk10[i].bkg);
+        std::cout << "    \"" << hk10[i].name << "\": {\"total\": " << tot << ", \"bkg\": " << btot << "}"
+                  << (i + 1 < hk10.size() ? "," : "") << "\n";
+    }
+    std::cout << "  },\n";
     std::cout << "  \"calibration_events_s23_0528_d150pi\": {\n";
     for (size_t i = 0; i < hk10.size(); ++i) {
         double tot = sum_vec(predict_channel(hk10[i], pcal, z0));
@@ -1082,6 +1126,32 @@ void run_forecast() {
                       << ", \"wo_io_336\": " << (r_co.io ? "true" : "false") << "}"
                       << (++dcnt < dtot ? "," : "") << "\n";
         }
+    }
+    std::cout << "  ],\n";
+
+    // Sensitivity check: narrow 0.25-1.15 GeV HK 1Rmu template rescaled to Table 2 oscillated yields
+    // (illustrates model dependence at 0.480 and 0.4908 when unoscillated yields are forced to 54.5k/73.7k).
+    auto hk10_nar = build_hk(1.0, true);
+    std::vector<ChannelSpec> comb_nom_nar = hk10_nar;
+    comb_nom_nar.insert(comb_nom_nar.end(), dune_nom.begin(), dune_nom.end());
+    std::vector<ChannelSpec> comb_p2_nar = hk10_nar;
+    comb_p2_nar.insert(comb_p2_nar.end(), dune2.begin(), dune2.end());
+    std::vector<double> nar_pts = {0.48, 0.4908};
+    std::cout << "  \"hk_narrow_rescale_sensitivity_d1186pi_improved\": [\n";
+    for (size_t i = 0; i < nar_pts.size(); ++i) {
+        double s23 = nar_pts[i];
+        FastParams pt{s12sq_0, s13sq_0, s23, 1.186 * static_cast<double>(PI), dm21_0, dm31_0};
+        auto r_hk = minimize_wrong_octant(hk10_nar, gen_obs(hk10_nar, pt), pt, imp, s13_sig_bari, 0.0);
+        auto r_du = minimize_wrong_octant(dune_nom, gen_obs(dune_nom, pt), pt, imp, s13_sig_bari, 0.0);
+        auto r_co = minimize_wrong_octant(comb_nom_nar, gen_obs(comb_nom_nar, pt), pt, imp, s13_sig_bari, 0.0);
+        auto r_p2 = minimize_wrong_octant(comb_p2_nar, gen_obs(comb_p2_nar, pt), pt, imp, s13_sig_bari, 0.0);
+        std::cout << "    {\"s23_true\": " << s23
+                  << ", \"HK_10yr\": " << r_hk.chi2
+                  << ", \"DUNE_336\": " << r_du.chi2
+                  << ", \"COMB_336\": " << r_co.chi2
+                  << ", \"COMB_624\": " << r_p2.chi2
+                  << ", \"synergy_336\": " << (r_co.chi2 - r_hk.chi2 - r_du.chi2) << "}"
+                  << (i + 1 < nar_pts.size() ? "," : "") << "\n";
     }
     std::cout << "  ],\n";
 

@@ -7,10 +7,12 @@
   "t1_benchmarks": 16,
   "t1_live_mp80_max_err": 4.192e-17,
   "t2_arb_conversions_checked": 79,
+  "t2_interior_point_mc_ok": true,
   "t3_clone_scans": 5,
   "t3_solutions_found_total": 20,
   "t4_all_offset_io_minus_no": 15.339022,
   "t4_datasets_verified": 3,
   "t5_forecast_rows": 48,
+  "t5_hk_tab2_dis_calibrated": true,
   "t5_mp80_asym_hi_gt_lo": true
 }

@@ -1,4 +1,4 @@
-"""Adversarial tamper test suite (29 independent mutations) for PC-1511."""
+"""Adversarial tamper test suite (32 independent mutations) for PC-1511."""
 
 from __future__ import annotations
 
@@ -64,10 +64,13 @@ def main() -> None:
     add("T25", "T5 corrupt mp80 Poisson asymmetry check", lambda r: mutate_json(r / "data/results_t5.json", lambda o: o["poisson_asymmetry_mp80_check"].__setitem__("dchi2_true_0454_vs_0546", 0.1)))
     add("T26", "T5 perturb Bari 0.4908 COMB_624 vs cpp_forecast", lambda r: mutate_json(r / "data/results_t5.json", lambda o: [b.__setitem__("COMB_624_dchi2", b["COMB_624_dchi2"] + 5.0) for b in o["dec2026_benchmarks_improved_d1186pi"] if b["label"] == "Bari_2026a_NO"]))
 
-    # T27-T29: T5 disappearance center + Audit + Manifest SHA-256
+    # T27-T32: T5 disappearance center + Audit + Manifest SHA-256 + T2 interior restriction + T5 HK Tab. 2 cal
     add("T27", "Audit corrupt global-fit NO span arithmetic", lambda r: mutate_json(r / "data/literature_audit.json", lambda o: o["dec2026_no_octant_divergence"].__setitem__("span_global_fits_only_s23sq", 0.123)))
     add("T28", "T5 shift disappearance_center_s23sq to naive 0.5000", lambda r: mutate_json(r / "data/results_t5.json", lambda o: o["disappearance_center_s23sq_arb80"].update({"lo": "0.499", "hi": "0.501"})))
     add("T29", "Manifest byte tamper on LICENSE", lambda r: (r / "LICENSE").write_text((r / "LICENSE").read_text(encoding="utf-8") + " ", encoding="utf-8"), check_manifest=True)
+    add("T30", "T2 drop appearance-fit Chernoff restriction flag", lambda r: mutate_json(r / "data/results_t2.json", lambda o: o["applicability_scope"].__setitem__("does_not_apply_to_appearance_fits", False)))
+    add("T31", "T2 replace interior-point MC p(t>=4) with halved Chernoff value", lambda r: mutate_json(r / "data/results_t2.json", lambda o: o["mc_validation"].__setitem__("interior_emp_p_t4", 0.02275)))
+    add("T32", "T5 revert HK_FHC_dis Tab. 1 calibration to buggy 2212.2", lambda r: mutate_json(r / "data/results_t5.json", lambda o: o["calibration_events_hk_tab1"]["HK_FHC_dis"].__setitem__("total", 2212.2)))
 
     rejected = 0
     for tid, desc, mutator, check_man, skip_cpp in tests:
